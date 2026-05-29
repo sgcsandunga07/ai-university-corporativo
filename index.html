@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciclo ERP — AI University Corporativo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0D2240;--blue:#1A3F6F;--mid:#2E6DB4;--light:#E8EFF8;--lighter:#F4F7FC;--white:#FFFFFF;--muted:#4A6080;--border:#C5D4E8;--success:#1A6B3C;--success-bg:#E6F4ED;--error:#8B1A1A;--error-bg:#FAEAEA;--orange:#C4732A;--orange-bg:#FDF0E8}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#F0F4F8;color:var(--navy);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.app{width:100%;max-width:680px;background:var(--white);border-radius:16px;box-shadow:0 4px 32px rgba(13,34,64,.12);overflow:hidden;min-height:500px}
+.screen{display:none;flex-direction:column}.screen.active{display:flex}
+.ai-header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.ai-logo{width:36px;height:36px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:var(--navy);flex-shrink:0}
+.header-sub{font-size:11px;opacity:.6;letter-spacing:1.5px;margin-bottom:2px}
+.header-title{font-size:15px;font-weight:600}
+.content{padding:20px;flex:1;overflow-y:auto;max-height:calc(100vh - 100px)}
+.card{background:var(--white);border:.5px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px}
+.card-title{font-size:13px;font-weight:600;color:var(--navy);border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:8px;border:.5px solid var(--border);background:transparent;color:var(--navy);font-size:14px;cursor:pointer;font-family:inherit;font-weight:500;transition:background .15s}
+.btn:hover{background:var(--lighter)}.btn-primary{background:var(--navy);color:#fff;border-color:var(--navy)}.btn-primary:hover{background:var(--blue)}.btn-block{width:100%}.btn-sm{font-size:12px;padding:5px 12px}
+.progress-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.progress-fill{height:100%;background:var(--mid);border-radius:3px;transition:width .4s}
+.input-wrap{position:relative;margin-bottom:10px}
+.input-field{width:100%;padding:10px 42px 10px 12px;border-radius:8px;border:.5px solid var(--border);background:var(--white);color:var(--navy);font-size:14px;font-family:inherit}
+.input-field:focus{outline:none;border-color:var(--mid)}
+.eye-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:18px;padding:2px;line-height:1}
+.alert{padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:10px;display:none}
+.alert-error{background:var(--error-bg);color:var(--error);border:.5px solid #C0392B}
+.alert-locked{background:var(--error-bg);color:var(--error);border:.5px solid #C0392B;text-align:center}
+.user-btn{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:10px;border:.5px solid var(--border);background:var(--white);cursor:pointer;margin-bottom:8px;font-family:inherit;width:100%;text-align:left;transition:background .15s}
+.user-btn:hover{background:var(--lighter)}
+.avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;background:var(--light);color:var(--navy);border:1.5px solid var(--mid)}
+.avatar-admin{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+.pill-pass{background:var(--success-bg);color:var(--success)}.pill-mid{background:var(--orange-bg);color:var(--orange)}.pill-fail{background:var(--error-bg);color:var(--error)}.pill-none{background:var(--lighter);color:var(--muted)}.pill-blue{background:var(--light);color:var(--navy)}
+.mod-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:.5px solid var(--border)}.mod-row:last-child{border-bottom:none}
+.attempt-row{font-size:12px;color:var(--muted);padding:5px 10px;border-radius:8px;background:var(--lighter);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.tab-btn{padding:6px 14px;border-radius:8px;border:.5px solid var(--border);background:transparent;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cal-table{width:100%;border-collapse:collapse;font-size:12px}
+.cal-table th{text-align:left;padding:7px 10px;background:var(--navy);color:#fff;font-size:11px;font-weight:500}
+.cal-table td{padding:7px 10px;border-bottom:.5px solid var(--border);vertical-align:middle}
+.cal-table tr:hover td{background:var(--lighter)}
+.tip-box{background:var(--lighter);border-left:3px solid var(--mid);border-radius:0 8px 8px 0;padding:10px 14px;font-size:13px;color:var(--muted);line-height:1.6;margin-top:10px}
+.opt-btn{width:100%;text-align:left;padding:10px 14px;border-radius:8px;border:.5px solid var(--border);background:var(--white);color:var(--navy);font-size:13px;cursor:pointer;font-family:inherit;margin-bottom:8px;line-height:1.6;transition:background .15s}
+.opt-btn:hover{background:var(--lighter)}.opt-btn:disabled{cursor:default}
+.opt-correct{background:var(--success-bg)!important;border-color:#1A6B3C!important;color:var(--success)!important}
+.opt-wrong{background:var(--error-bg)!important;border-color:#C0392B!important;color:var(--error)!important}
+.feedback{padding:10px 14px;border-radius:8px;font-size:13px;margin-top:8px;display:none;line-height:1.6}
+.fb-ok{background:var(--success-bg);color:var(--success);border:.5px solid #1A6B3C}
+.fb-err{background:var(--error-bg);color:var(--error);border:.5px solid #C0392B}
+.score-ring{width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;border:4px solid var(--mid);color:var(--navy);background:var(--light);flex-shrink:0}
+.asiento-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.asiento-table th{text-align:left;padding:5px 8px;background:var(--navy);color:#fff;font-size:11px}
+.asiento-table td{padding:5px 8px;border-bottom:.5px solid var(--border)}
+.td-cargo{color:var(--blue);font-weight:600}.td-abono{color:#8B4513;font-weight:600;padding-left:18px!important}
+.eq-box{border-radius:8px;padding:10px 12px;text-align:center;flex:1;min-width:90px}
+.rule-grid{border:.5px solid var(--border);border-radius:8px;overflow:hidden}
+.rule-row{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:13px;border-bottom:.5px solid var(--border)}.rule-row:last-child{border-bottom:none}
+.rule-cell{padding:8px 10px}
+.nav-footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:.5px solid var(--border)}
+.cert-box{background:var(--navy);border-radius:12px;padding:20px;text-align:center;color:#fff;margin-bottom:12px}
+.cert-inner{border:1.5px solid rgba(255,255,255,.25);border-radius:8px;padding:18px}
+.bg-table{width:100%;border-collapse:collapse;font-size:12px}
+.bg-table td{padding:5px 10px;border-bottom:.5px solid var(--border)}
+.bg-table td:last-child{text-align:right;font-family:monospace;font-weight:500}
+.bg-section{background:var(--navy);color:#fff;font-size:11px;font-weight:600;padding:5px 10px;letter-spacing:.5px}
+.bg-subtotal{background:var(--light);font-weight:600;color:var(--navy)}
+.bg-total{background:var(--navy);color:#fff;font-weight:700}
+.flujo-table{width:100%;border-collapse:collapse;font-size:12px}
+.flujo-table td{padding:5px 10px;border-bottom:.5px solid var(--border)}
+.flujo-table td:last-child{text-align:right;font-family:monospace;font-weight:500}
+.fl-section{background:var(--navy);color:#fff;font-size:11px;font-weight:600;padding:6px 10px}
+.fl-total{background:var(--light);font-weight:600;color:var(--navy)}
+.fl-grand{background:var(--navy);color:#fff;font-weight:700}
+.fl-in{color:var(--success)}.fl-out{color:var(--error)}
+.ed-table{width:100%;border-collapse:collapse;font-size:12px}
+.ed-table th{text-align:left;padding:6px 10px;background:var(--blue);color:#fff;font-size:11px}
+.ed-table th:not(:first-child){text-align:right}
+.ed-table td{padding:5px 10px;border-bottom:.5px solid var(--border)}
+.ed-table td:not(:first-child){text-align:right;font-family:monospace;font-weight:500}
+.ed-section{background:var(--navy);color:#fff;font-size:11px;font-weight:600;padding:5px 10px}
+.ed-sub{background:var(--light);color:var(--navy);font-size:10px;font-weight:600;padding:4px 10px}
+.ed-total{background:var(--lighter);font-weight:700;color:var(--navy)}
+.ed-result{background:var(--navy);color:#fff;font-weight:700}
+.in-val{color:var(--success)}.out-val{color:var(--orange)}.var-pos{color:var(--success)}.var-neg{color:var(--error)}
+.step-num{width:28px;height:28px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;flex-shrink:0}
+.balanza-table{width:100%;border-collapse:collapse;font-size:12px}
+.balanza-table th{text-align:right;padding:6px 8px;background:var(--navy);color:#fff;font-size:11px}
+.balanza-table th:first-child,.balanza-table th:nth-child(2){text-align:left}
+.balanza-table td{padding:5px 8px;border-bottom:.5px solid var(--border);text-align:right;font-family:monospace;font-size:12px}
+.balanza-table td:first-child{text-align:left;font-family:monospace;color:var(--muted);font-size:11px}
+.balanza-table td:nth-child(2){text-align:left;font-size:12px;color:var(--navy)}
+.bal-section{background:var(--light);color:var(--navy);font-weight:600;font-size:11px;text-align:left!important;padding:5px 8px!important;font-family:inherit!important}
+.bal-total td{color:#fff!important;font-weight:700;background:var(--navy)!important;border-bottom:none}
+.saldo-d{color:var(--success);font-weight:600}.saldo-a{color:var(--orange);font-weight:600}
+.cargo-up{color:var(--success);font-weight:500}.cargo-dn{color:#A0290F;font-weight:500}
+.reveal-item{border:.5px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:6px}
+.reveal-header{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;cursor:pointer;background:var(--lighter)}
+.ev-table{width:100%;border-collapse:collapse;font-size:12px}
+.ev-table th{text-align:left;padding:6px 8px;background:var(--navy);color:#fff;font-size:11px}
+.ev-table td{padding:6px 8px;border-bottom:.5px solid var(--border);font-size:12px;vertical-align:top}
+.tag-ok{color:var(--success);font-weight:600}.tag-err{color:var(--error);font-weight:600}
+.row-seg{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:5px 0;border-bottom:.5px solid var(--border)}.row-seg:last-child{border-bottom:none}
+.seg-badge{font-family:monospace;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;min-width:56px;text-align:center;flex-shrink:0;background:var(--light);color:var(--navy);border:1px solid var(--mid)}
+.seg-chip{display:inline-flex;flex-direction:column;align-items:center;border-radius:8px;padding:6px 9px;cursor:pointer;transition:transform .15s;border:1.5px solid var(--mid);background:var(--light)}
+.seg-chip:hover{transform:translateY(-2px)}.seg-chip.active-seg{background:var(--navy);border-color:var(--navy)}
+.seg-chip.active-seg span{color:#fff!important}
+.empresa-row{display:grid;grid-template-columns:72px 1fr;font-size:13px;padding:8px 12px;border-bottom:.5px solid var(--border);align-items:center}.empresa-row:last-child{border-bottom:none}
+.codigo-badge{font-family:monospace;font-weight:700;color:var(--navy);background:var(--light);border:1px solid var(--mid);padding:2px 10px;border-radius:12px;display:inline-block;font-size:12px}
+.ccto-row{display:grid;grid-template-columns:62px 1fr;font-size:13px;padding:6px 10px;border-bottom:.5px solid var(--border);align-items:center}.ccto-row:last-child{border-bottom:none}
+.act-box{border-radius:10px;padding:12px;flex:1;min-width:110px;text-align:center;border:1.5px solid}
+.mod-check{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13px;border:.5px solid var(--border);margin-bottom:6px;background:var(--lighter)}
+.indicator-box{border-radius:8px;overflow:hidden;margin-bottom:8px}
+.ind-header{padding:8px 12px;font-size:12px;font-weight:600;background:var(--light);color:var(--navy)}
+.ind-body{padding:8px 12px;font-size:13px;color:var(--muted);line-height:1.6}
+@media(max-width:520px){body{padding:0}.app{border-radius:0;min-height:100vh}.content{max-height:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<!-- PANTALLA PRINCIPAL -->
+<div id="s-main" class="screen active">
+  <div class="ai-header"><div class="ai-logo">AI</div><div><div class="header-sub">AI UNIVERSITY · CORPORATIVO</div><div class="header-title">Ciclo ERP — Fundamentos de Contabilidad</div></div></div>
+  <div class="content">
+    <div style="text-align:center;margin-bottom:1.5rem"><div style="font-size:16px;font-weight:600;color:var(--navy);margin-bottom:6px">¿Quién accede?</div><div style="font-size:13px;color:var(--muted)">Selecciona tu perfil para continuar</div></div>
+    <button class="user-btn" onclick="showLogin('Myriam Colmenero','MC','myriam')"><div class="avatar">MC</div><div style="font-weight:600;font-size:14px">Myriam Colmenero</div></button>
+    <button class="user-btn" onclick="showLogin('Paola Medina','PM','paola')"><div class="avatar">PM</div><div style="font-weight:600;font-size:14px">Paola Medina</div></button>
+    <button class="user-btn" onclick="showLogin('Gina Ortega','GO','gina')"><div class="avatar">GO</div><div style="font-weight:600;font-size:14px">Gina Ortega</div></button>
+    <div style="border-top:.5px solid var(--border);margin:12px 0"></div>
+    <button class="user-btn" onclick="showLogin('Sandra','SA','admin')" style="border-color:var(--mid);background:var(--lighter)">
+      <div class="avatar avatar-admin">&#128737;</div>
+      <div><div style="font-weight:600;font-size:14px">Sandra — Administrador</div><div style="font-size:12px;color:var(--muted)">Panel de calificaciones y reportes</div></div>
+    </button>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="s-login" class="screen">
+  <div class="ai-header"><div class="ai-logo">AI</div><div><div class="header-sub">AI UNIVERSITY · CORPORATIVO</div><div class="header-title">Ingresa tu contraseña</div></div></div>
+  <div class="content" style="max-width:340px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem"><div class="avatar" id="login-av">MC</div><div style="font-size:15px;font-weight:600;color:var(--navy)" id="login-nm">Myriam</div></div>
+    <div id="err-msg" class="alert alert-error">&#9888; <span id="err-txt">Contraseña incorrecta.</span></div>
+    <div id="locked-msg" class="alert alert-locked" style="display:none">&#128274; Acceso bloqueado tras 3 intentos. Contacta a Sandra.</div>
+    <div id="login-form">
+      <div class="input-wrap"><input type="password" class="input-field" id="pwd-in" placeholder="Contraseña" onkeydown="if(event.key==='Enter')doLogin()" autocomplete="off"/><button class="eye-btn" onclick="togglePwd()" id="eye-btn" aria-label="Ver contraseña">&#128065;</button></div>
+      <div style="font-size:12px;color:var(--muted);text-align:right;margin-bottom:12px" id="att-info"></div>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="goTo('s-main')" style="flex:1">&#8592; Regresar</button><button class="btn btn-primary" onclick="doLogin()" style="flex:1">&#128275; Entrar</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTAL ALUMNA -->
+<div id="s-alumna" class="screen">
+  <div class="ai-header"><div class="ai-logo">AI</div><div><div class="header-sub">AI UNIVERSITY · CORPORATIVO</div><div class="header-title" id="alumna-hdr">Bienvenida</div></div></div>
+  <div class="content">
+    <div class="card"><div class="card-title">Mi progreso — 7 módulos</div><div id="alumna-mods"></div></div>
+    <div class="card"><div class="card-title">Historial de intentos</div><div id="alumna-hist"></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="startModule(1)" style="flex:1">&#9654; Módulo 1</button>
+      <button class="btn" onclick="logout()" style="flex:1">&#10148; Cerrar sesión</button>
+    </div>
+  </div>
+</div>
+
+<!-- MÓDULO DINÁMICO -->
+<div id="s-module" class="screen">
+  <div class="ai-header"><div class="ai-logo">AI</div><div><div class="header-sub" id="mod-sub">MÓDULO 1 · TEORÍA 1 DE 3</div><div class="header-title" id="mod-title">Fundamentos</div></div></div>
+  <div class="content">
+    <div class="progress-bar"><div class="progress-fill" id="mod-progress" style="width:10%"></div></div>
+    <div id="mod-body"></div>
+    <div class="nav-footer">
+      <div style="font-size:12px;color:var(--muted)" id="mod-score-live"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-sm" id="btn-back" onclick="modBack()">&#8592;</button>
+        <button class="btn btn-primary btn-sm" id="btn-fwd" onclick="modFwd()">Siguiente &#8594;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div id="s-result" class="screen">
+  <div class="ai-header"><div class="ai-logo">AI</div><div><div class="header-sub" id="res-sub">RESULTADO</div><div class="header-title" id="res-user"></div></div></div>
+  <div class="content">
+    <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:1rem">
+      <div class="score-ring" id="res-ring"></div>
+      <div><div style="font-size:16px;font-weight:600;color:var(--navy)" id="res-msg"></div><div style="font-size:13px;color:var(--muted)" id="res-sub2"></div><div style="font-size:12px;color:var(--muted);margin-top:4px" id="res-meta"></div></div>
+    </div>
+    <div class="card"><div class="card-title">Detalle de respuestas</div><table class="ev-table" id="res-table"></table></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="exportMod()" style="flex:1">&#8659; Exportar CSV</button>
+      <button class="btn" onclick="retryMod()" style="flex:1">&#8635; Reintentar</button>
+      <button class="btn" onclick="nextModule()" id="btn-next-mod" style="flex:1">Siguiente &#8594;</button>
+    </div>
+    <div style="margin-top:8px"><button class="btn btn-block" onclick="goTo('s-alumna')">&#8617; Volver al inicio</button></div>
+    <div style="margin-top:6px;font-size:12px;color:var(--muted)" id="res-export-msg"></div>
+  </div>
+</div>
+
+<!-- PANEL ADMIN -->
+<div id="s-admin" class="screen">
+  <div class="ai-header"><div class="ai-logo">AI</div><div><div class="header-sub">AI UNIVERSITY · ADMINISTRADOR</div><div class="header-title">Sandra — Panel de calificaciones</div></div></div>
+  <div class="content">
+    <div style="display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap">
+      <button class="tab-btn active" id="tab-res" onclick="adminTab('res')">Resumen</button>
+      <button class="tab-btn" id="tab-det" onclick="adminTab('det')">Por alumna</button>
+      <button class="tab-btn" id="tab-his" onclick="adminTab('his')">Historial</button>
+    </div>
+    <div id="panel-res">
+      <div class="card" style="padding:0;overflow:hidden"><div style="background:var(--navy);color:#fff;padding:8px 14px;font-size:12px;font-weight:500">Calificaciones por módulo</div><div style="overflow-x:auto"><table class="cal-table" id="admin-table"></table></div></div>
+      <button class="btn btn-primary btn-block" onclick="exportAdmin()">&#8659; Exportar reporte completo CSV</button>
+      <div style="font-size:12px;color:var(--muted);margin-top:6px" id="admin-export-msg"></div>
+    </div>
+    <div id="panel-det" style="display:none"><div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap" id="det-tabs"></div><div id="det-content"></div></div>
+    <div id="panel-his" style="display:none"><div class="card"><div class="card-title">Historial completo</div><div id="his-content"></div></div></div>
+    <div style="margin-top:10px"><button class="btn btn-block" onclick="logout()">&#10148; Cerrar sesión</button></div>
+  </div>
+</div>
+
+<!-- CONSTANCIA FINAL -->
+<div id="s-cert" class="screen">
+  <div class="ai-header"><div class="ai-logo">AI</div><div><div class="header-sub">AI UNIVERSITY · CURSO COMPLETADO</div><div class="header-title" id="cert-user-hdr">Constancia de Egreso</div></div></div>
+  <div class="content">
+    <div class="cert-box">
+      <div class="cert-inner">
+        <div style="font-size:11px;opacity:.6;letter-spacing:2px;margin-bottom:8px">AI UNIVERSITY · CORPORATIVO</div>
+        <div style="font-size:13px;opacity:.8;margin-bottom:4px">Constancia de Capacitación</div>
+        <div style="font-size:11px;opacity:.5;margin-bottom:12px">Ciclo ERP — Fundamentos de Contabilidad Corporativa</div>
+        <div style="font-size:20px;font-weight:700;margin-bottom:10px" id="cert-name"></div>
+        <div class="score-ring" style="margin:0 auto 10px;border-color:#fff;background:rgba(255,255,255,.15);color:#fff" id="cert-ring"></div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:4px" id="cert-msg"></div>
+        <div style="font-size:13px;opacity:.75;margin-bottom:10px" id="cert-sub"></div>
+        <div style="font-size:11px;opacity:.5" id="cert-meta"></div>
+      </div>
+    </div>
+    <div class="card"><div class="card-title">Resumen por módulo</div><div id="cert-mods"></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="exportCert()" style="flex:1">&#8659; Descargar constancia CSV</button>
+      <button class="btn" onclick="goTo('s-alumna')" style="flex:1">&#8617; Inicio</button>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-top:6px" id="cert-export-msg"></div>
+  </div>
+</div>
+<script>
+const PASSWORDS={myriam:'M1R14M15C',paola:'P40L454C',gina:'G1N15C4M',admin:'S4NDR44DM1N'};
+const USERS={myriam:{name:'Myriam Colmenero',ini:'MC'},paola:{name:'Paola Medina',ini:'PM'},gina:{name:'Gina Ortega',ini:'GO'}};
+const MOD_NAMES=['M1 Fundamentos','M2 Segmentos','M3 Balanza','M4 Balance','M5 EDORES','M6 Flujo','M7 Integración'];
+
+let currentUser=null,currentMod=0,loginTarget='',failedAttempts=0,isLocked=false,pwdVisible=false;
+let modStep=0,quizAnswers=[],quizScore=0,quizStartTime=null,selectedAdmin='myriam';
+
+// ═══════════════════════════════════════════
+// SUPABASE CONFIG
+// ═══════════════════════════════════════════
+const SB_URL='https://lzjdhtomdcpixdzxcmbt.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx6amRodG9tZGNwaXhkenhjbWJ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwODI4NjUsImV4cCI6MjA5NTY1ODg2NX0.-GhiT0Ys2ek3r_UnQy5gvVkmHPd4Cgg_Ol1W_RLwTrY';
+const SB_HEADERS={'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY};
+
+async function sbGet(table,params=''){
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/'+table+'?'+params,{headers:SB_HEADERS});
+    return await r.json();
+  }catch(e){return [];}
+}
+async function sbUpsert(table,data){
+  try{
+    await fetch(SB_URL+'/rest/v1/'+table,{
+      method:'POST',
+      headers:{...SB_HEADERS,'Prefer':'resolution=merge-duplicates'},
+      body:JSON.stringify(data)
+    });
+  }catch(e){}
+}
+async function sbInsert(table,data){
+  try{
+    await fetch(SB_URL+'/rest/v1/'+table,{
+      method:'POST',
+      headers:SB_HEADERS,
+      body:JSON.stringify(data)
+    });
+  }catch(e){}
+}
+
+async function getScores(uid){
+  const rows=await sbGet('calificaciones','alumna=eq.'+uid+'&select=modulo,calificacion');
+  const s={M1:null,M2:null,M3:null,M4:null,M5:null,M6:null,M7:null};
+  if(Array.isArray(rows))rows.forEach(r=>{s[r.modulo]=r.calificacion;});
+  return s;
+}
+async function saveScore(uid,modKey,pct){
+  await sbUpsert('calificaciones',{alumna:uid,modulo:modKey,calificacion:pct,updated_at:new Date().toISOString()});
+}
+async function getAttempts(uid){
+  const rows=await sbGet('intentos','alumna=eq.'+uid+'&order=created_at.asc');
+  if(!Array.isArray(rows))return [];
+  return rows.map(r=>({mod:r.modulo,pct:r.calificacion,fecha:r.fecha}));
+}
+async function saveAttempt(uid,modName,pct,fecha){
+  await sbInsert('intentos',{alumna:uid,modulo:modName,calificacion:pct,fecha:fecha});
+}
+function scoreClass(p){if(p===null)return 'pill-none';if(p>=80)return 'pill-pass';if(p>=60)return 'pill-mid';return 'pill-fail';}
+function scoreLabel(p){return p===null?'Pendiente':p+'%';}
+function scoreStatus(p){if(p===null)return 'Pendiente';if(p>=80)return 'Aprobado';if(p>=60)return 'En progreso';return 'Requiere refuerzo';}
+
+function goTo(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function logout(){currentUser=null;failedAttempts=0;isLocked=false;goTo('s-main');}
+
+function showLogin(name,ini,role){
+  loginTarget=role;failedAttempts=0;isLocked=false;pwdVisible=false;
+  document.getElementById('login-av').textContent=ini;
+  document.getElementById('login-nm').textContent=name;
+  document.getElementById('pwd-in').value='';
+  document.getElementById('pwd-in').type='password';
+  document.getElementById('eye-btn').textContent='👁';
+  document.getElementById('err-msg').style.display='none';
+  document.getElementById('locked-msg').style.display='none';
+  document.getElementById('login-form').style.display='block';
+  document.getElementById('att-info').textContent='';
+  goTo('s-login');
+  setTimeout(()=>document.getElementById('pwd-in').focus(),100);
+}
+
+function togglePwd(){
+  pwdVisible=!pwdVisible;
+  document.getElementById('pwd-in').type=pwdVisible?'text':'password';
+  document.getElementById('eye-btn').textContent=pwdVisible?'🙈':'👁';
+}
+
+function doLogin(){
+  if(isLocked)return;
+  const pwd=document.getElementById('pwd-in').value;
+  if(pwd===PASSWORDS[loginTarget]){
+    failedAttempts=0;document.getElementById('err-msg').style.display='none';
+    if(loginTarget==='admin'){buildAdmin();goTo('s-admin');}
+    else{currentUser=loginTarget;buildAlumna();goTo('s-alumna');}
+  } else {
+    failedAttempts++;document.getElementById('pwd-in').value='';
+    if(failedAttempts>=3){
+      isLocked=true;
+      document.getElementById('locked-msg').style.display='block';
+      document.getElementById('login-form').style.display='none';
+      document.getElementById('err-msg').style.display='none';
+    } else {
+      const rem=3-failedAttempts;
+      document.getElementById('err-txt').textContent='Contraseña incorrecta. '+(rem===1?'Último intento.':rem+' intentos restantes.');
+      document.getElementById('err-msg').style.display='block';
+      document.getElementById('att-info').textContent=failedAttempts+' de 3 intentos usados';
+    }
+  }
+}
+
+async function buildAlumna(){
+  const u=USERS[currentUser];
+  document.getElementById('alumna-hdr').textContent='Bienvenida, '+u.name.split(' ')[0];
+  document.getElementById('alumna-mods').innerHTML='<div style="font-size:13px;color:var(--muted);padding:10px 0">Cargando progreso...</div>';
+  const scores=await getScores(currentUser);
+  const attempts=await getAttempts(currentUser);
+  let html='';
+  MOD_NAMES.forEach((m,i)=>{
+    const key='M'+(i+1);const pct=scores[key];
+    const cnt=attempts.filter(a=>a.mod===m).length;
+    html+='<div class="mod-row"><div><span style="font-size:13px;color:var(--navy)">'+m+'</span>'+(cnt>0?'<span class="pill pill-blue" style="margin-left:6px;font-size:10px">'+cnt+' intento'+(cnt>1?'s':'')+'</span>':'')+'</div>'
+      +'<div style="display:flex;align-items:center;gap:6px"><span class="pill '+scoreClass(pct)+'">'+scoreLabel(pct)+'</span>'
+      +'<button class="btn btn-sm btn-primary" onclick="startModule('+(i+1)+')">&#9654;</button></div></div>';
+  });
+  document.getElementById('alumna-mods').innerHTML=html;
+  let hhtml='';
+  if(attempts.length===0){hhtml='<div style="font-size:13px;color:var(--muted)">Sin intentos registrados aún.</div>';}
+  else{attempts.slice().reverse().slice(0,8).forEach(a=>{hhtml+='<div class="attempt-row"><span>'+a.mod+' · '+a.fecha+'</span><span class="pill '+scoreClass(a.pct)+'">'+a.pct+'%</span></div>';});}
+  document.getElementById('alumna-hist').innerHTML=hhtml;
+}
+
+function startModule(n){
+  currentMod=n;modStep=0;quizAnswers=[];quizScore=0;quizStartTime=new Date();
+  renderModStep();goTo('s-module');
+}
+function retryMod(){startModule(currentMod);}
+function nextModule(){if(currentMod<7)startModule(currentMod+1);else showCert();}
+function modBack(){if(modStep>0){modStep--;renderModStep();}}
+function modFwd(){
+  const q=getQuizQuestions(currentMod);
+  if(modStep<3+q.length-1){modStep++;renderModStep();}
+  else finishMod();
+}
+
+function renderModStep(){
+  const q=getQuizQuestions(currentMod);
+  const total=3+q.length;
+  document.getElementById('mod-progress').style.width=(Math.round(((modStep+1)/total)*100))+'%';
+  document.getElementById('btn-back').style.display=modStep>0?'inline-flex':'none';
+  document.getElementById('mod-score-live').textContent='';
+  if(modStep<3){
+    const T=getTeoria(currentMod);
+    document.getElementById('mod-sub').textContent='MÓDULO '+currentMod+' · TEORÍA '+(modStep+1)+' DE 3';
+    document.getElementById('mod-title').textContent=T[modStep].title;
+    document.getElementById('mod-body').innerHTML=T[modStep].html;
+    document.getElementById('btn-fwd').textContent='Siguiente →';
+    document.getElementById('btn-fwd').onclick=modFwd;
+    document.getElementById('btn-fwd').disabled=false;
+    setTimeout(()=>{
+      document.querySelectorAll('[data-seg]').forEach(el=>{
+        el.addEventListener('click',function(){
+          const i=parseInt(this.getAttribute('data-seg'));
+          showSegDetail(i);
+          document.querySelectorAll('[data-seg]').forEach((c,idx)=>c.classList.toggle('active-seg',idx===i));
+        });
+      });
+    },50);
+  } else {
+    const qi=modStep-3;
+    document.getElementById('mod-sub').textContent='MÓDULO '+currentMod+' · EVALUACIÓN — PREGUNTA '+(qi+1)+' DE '+q.length;
+    document.getElementById('mod-title').textContent='Quiz';
+    document.getElementById('mod-score-live').textContent=quizScore+' correctas de '+qi+' respondidas';
+    renderQuestion(q[qi],qi);
+  }
+}
+
+function renderQuestion(q,qi){
+  let optsHTML='';
+  if(q.asientos){
+    q.asientos.forEach((a,i)=>{optsHTML+='<button class="opt-btn" onclick="answerQ('+qi+','+i+',this)"><strong style="color:var(--navy);font-size:12px">Opción '+'ABCD'[i]+'</strong>'+buildAsientoMini(a.rows)+'</button>';});
+  } else {
+    q.opts.forEach((o,i)=>{optsHTML+='<button class="opt-btn" onclick="answerQ('+qi+','+i+',this)">'+String.fromCharCode(65+i)+'. '+o+'</button>';});
+  }
+  document.getElementById('mod-body').innerHTML='<div style="font-size:14px;color:var(--muted);margin-bottom:14px;line-height:1.6">'+q.q+'</div>'+(q.ctx?'<div style="margin-bottom:12px">'+q.ctx+'</div>':'')+'<div id="q-opts">'+optsHTML+'</div><div class="feedback" id="q-fb"></div>';
+  document.getElementById('btn-fwd').style.display='none';
+  document.getElementById('btn-fwd').onclick=modFwd;
+}
+
+function answerQ(qi,i,btn){
+  const q=getQuizQuestions(currentMod)[qi];
+  const correct=i===q.ans;if(correct)quizScore++;
+  const chosen=q.asientos?'Opción '+'ABCD'[i]+' (asiento)':q.opts[i];
+  quizAnswers.push({q:q.q,chosen:chosen,correct:correct,exp:q.exp});
+  document.querySelectorAll('#q-opts .opt-btn').forEach((b,idx)=>{
+    b.disabled=true;
+    if(idx===q.ans)b.classList.add('opt-correct');
+    else if(b===btn&&!correct)b.classList.add('opt-wrong');
+  });
+  const fb=document.getElementById('q-fb');
+  fb.className='feedback '+(correct?'fb-ok':'fb-err');
+  fb.innerHTML=(correct?'✓ ':'✗ ')+q.exp;
+  fb.style.display='block';
+  const qTotal=getQuizQuestions(currentMod).length;
+  document.getElementById('btn-fwd').style.display='inline-flex';
+  document.getElementById('btn-fwd').textContent=modStep-3<qTotal-1?'Siguiente →':'Ver resultado →';
+  document.getElementById('mod-score-live').textContent=quizScore+' correctas de '+(qi+1)+' respondidas';
+}
+
+function buildAsientoMini(rows){
+  let h='<table class="asiento-table"><tr><th>Cuenta</th><th>Descripción</th><th>Cargo</th><th>Abono</th></tr>';
+  rows.forEach(r=>{h+='<tr><td class="'+(r[2]?'td-cargo':'td-abono')+'">'+r[0]+'</td><td>'+r[1]+'</td><td class="td-cargo">'+(r[2]||'')+'</td><td class="td-abono">'+(r[3]||'')+'</td></tr>';});
+  return h+'</table>';
+}
+
+async function finishMod(){
+  const pct=Math.round(quizScore/getQuizQuestions(currentMod).length*100);
+  const end=new Date();const mins=Math.round((end-quizStartTime)/60000)||1;
+  const fecha=end.toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'});
+  const modName=MOD_NAMES[currentMod-1];
+  const key='M'+currentMod;
+  // Guardar en Supabase
+  const scores=await getScores(currentUser);
+  if(scores[key]===null||pct>scores[key]){
+    await saveScore(currentUser,key,pct);
+  }
+  await saveAttempt(currentUser,modName,pct,fecha);
+  document.getElementById('res-sub').textContent='MÓDULO '+currentMod+' · RESULTADO';
+  document.getElementById('res-user').textContent=USERS[currentUser].name;
+  const ring=document.getElementById('res-ring');ring.textContent=pct+'%';
+  if(pct>=80){ring.style.borderColor='#1A6B3C';ring.style.background='#E6F4ED';ring.style.color='#1A6B3C';}
+  else if(pct>=60){ring.style.borderColor='#C4732A';ring.style.background='#FDF0E8';ring.style.color='#C4732A';}
+  else{ring.style.borderColor='#C0392B';ring.style.background='#FAEAEA';ring.style.color='#8B1A1A';}
+  const msgs=pct>=80?['¡Excelente!','Módulo completado con distinción']:pct>=60?['Buen avance','Puedes reintentar para mejorar']:['Sigue practicando','Repasa la teoría y vuelve a intentar'];
+  document.getElementById('res-msg').textContent=msgs[0];
+  document.getElementById('res-sub2').textContent=msgs[1];
+  document.getElementById('res-meta').textContent=USERS[currentUser].name+' · '+fecha+' · ~'+mins+' min · '+quizScore+'/'+getQuizQuestions(currentMod).length+' correctas';
+  const tbl=document.getElementById('res-table');tbl.innerHTML='<tr><th>#</th><th>Pregunta</th><th>Respuesta</th><th>Resultado</th></tr>';
+  quizAnswers.forEach((a,i)=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+(i+1)+'</td><td>'+(a.q.length>42?a.q.substr(0,42)+'…':a.q)+'</td><td style="font-size:11px">'+(a.chosen.length>28?a.chosen.substr(0,28)+'…':a.chosen)+'</td><td class="'+(a.correct?'tag-ok':'tag-err')+'">'+(a.correct?'✓':'✗')+'</td>';tbl.appendChild(tr);});
+  document.getElementById('btn-next-mod').style.display=currentMod<7?'inline-flex':'none';
+  goTo('s-result');
+}
+
+function exportMod(){
+  const pct=Math.round(quizScore/getQuizQuestions(currentMod).length*100);
+  const d=new Date().toLocaleDateString('es-MX',{day:'2-digit',month:'long',year:'numeric'});
+  let csv='Evidencia de Capacitación — AI University Corporativo\n'+MOD_NAMES[currentMod-1]+'\n\nAlumna,'+USERS[currentUser].name+'\nFecha,'+d+'\nCalificación,'+pct+'%\nCorrectas,'+quizScore+'/'+getQuizQuestions(currentMod).length+'\n\n#,Pregunta,Respuesta,Resultado,Explicación\n';
+  quizAnswers.forEach((a,i)=>{csv+=(i+1)+',"'+a.q.replace(/"/g,"'")+'","'+a.chosen.replace(/"/g,"'")+'","'+(a.correct?'Correcta':'Incorrecta')+'","'+a.exp.replace(/"/g,"'")+'"]\n';});
+  dlCSV(csv,'Evidencia_M'+currentMod+'_'+USERS[currentUser].name.split(' ')[0]+'_'+new Date().toISOString().slice(0,10)+'.csv');
+  document.getElementById('res-export-msg').textContent='Archivo descargado.';
+}
+
+async function showCert(){
+  const scores=await getScores(currentUser);const u=USERS[currentUser];
+  let sum=0,cnt=0;
+  MOD_NAMES.forEach((m,i)=>{const p=scores['M'+(i+1)];if(p!==null){sum+=p;cnt++;}});
+  const avg=cnt>0?Math.round(sum/cnt):0;
+  document.getElementById('cert-user-hdr').textContent=u.name;
+  document.getElementById('cert-name').textContent=u.name;
+  const ring=document.getElementById('cert-ring');ring.textContent=avg+'%';
+  const msg=avg>=80?['¡Curso aprobado!','Completaste el Ciclo ERP con distinción']:avg>=60?['Curso completado','Se recomienda reforzar módulos pendientes']:['En progreso','Completa todos los módulos para tu constancia'];
+  document.getElementById('cert-msg').textContent=msg[0];document.getElementById('cert-sub').textContent=msg[1];
+  document.getElementById('cert-meta').textContent='Fecha: '+new Date().toLocaleDateString('es-MX',{day:'2-digit',month:'long',year:'numeric'})+' · AI University Corporativo';
+  let mhtml='';MOD_NAMES.forEach((m,i)=>{const p=scores['M'+(i+1)];mhtml+='<div class="mod-row"><span style="font-size:13px">'+m+'</span><span class="pill '+scoreClass(p)+'">'+scoreLabel(p)+'</span></div>';});
+  document.getElementById('cert-mods').innerHTML=mhtml;
+  goTo('s-cert');
+}
+
+
+
+async function buildAdmin(){await buildAdminTable();buildDetTabs();await buildHis();}
+
+async function buildAdminTable(){
+  const uids=['myriam','paola','gina'];const names={myriam:'Myriam Colmenero',paola:'Paola Medina',gina:'Gina Ortega'};
+  document.getElementById('admin-table').innerHTML='<tr><td colspan="9" style="padding:12px;text-align:center;color:var(--muted);font-size:13px">Cargando calificaciones...</td></tr>';
+  let html='<tr><th>Alumna</th>';MOD_NAMES.forEach((m,i)=>html+='<th style="text-align:center">M'+(i+1)+'</th>');html+='<th style="text-align:center">Prom.</th></tr>';
+  for(const uid of uids){
+    const s=await getScores(uid);let sum=0,cnt=0;
+    html+='<tr><td style="font-weight:600;white-space:nowrap">'+names[uid]+'</td>';
+    MOD_NAMES.forEach((m,i)=>{const p=s['M'+(i+1)];html+='<td style="text-align:center"><span class="pill '+scoreClass(p)+'">'+scoreLabel(p)+'</span></td>';if(p!==null){sum+=p;cnt++;}});
+    const avg=cnt>0?Math.round(sum/cnt):null;html+='<td style="text-align:center"><strong class="pill '+scoreClass(avg)+'">'+scoreLabel(avg)+'</strong></td></tr>';
+  }
+  document.getElementById('admin-table').innerHTML=html;
+}
+
+function buildDetTabs(){
+  const uids=['myriam','paola','gina'];const ns={myriam:'Myriam',paola:'Paola',gina:'Gina'};
+  document.getElementById('det-tabs').innerHTML=uids.map(uid=>'<button class="tab-btn'+(uid===selectedAdmin?' active':'')+'" onclick="switchDet(\''+uid+'\')">'+ns[uid]+'</button>').join('');
+  loadDet(selectedAdmin);
+}
+
+async function switchDet(uid){
+  selectedAdmin=uid;document.querySelectorAll('#det-tabs .tab-btn').forEach((b,i)=>{b.classList.toggle('active',['myriam','paola','gina'][i]===uid);});await loadDet(uid);
+}
+
+async function loadDet(uid){
+  const names={myriam:'Myriam Colmenero',paola:'Paola Medina',gina:'Gina Ortega'};
+  const s=await getScores(uid);const a=await getAttempts(uid);
+  let html='<div class="card" style="padding:0;overflow:hidden"><div style="background:var(--navy);color:#fff;padding:7px 14px;font-size:12px;font-weight:500">'+names[uid]+'</div><table class="cal-table"><tr><th>Módulo</th><th style="text-align:center">Mejor nota</th><th style="text-align:center">Intentos</th><th style="text-align:center">Estatus</th></tr>';
+  MOD_NAMES.forEach((m,i)=>{
+    const p=s['M'+(i+1)];const cnt=a.filter(x=>x.mod===m).length;
+    html+='<tr><td>'+m+'</td><td style="text-align:center"><span class="pill '+scoreClass(p)+'">'+scoreLabel(p)+'</span></td><td style="text-align:center;color:var(--muted)">'+cnt+'</td><td style="text-align:center;font-size:11px;color:var(--muted)">'+scoreStatus(p)+'</td></tr>';
+  });
+  html+='</table></div>';
+  document.getElementById('det-content').innerHTML=html;
+}
+
+async function buildHis(){
+  const uids=['myriam','paola','gina'];const names={myriam:'Myriam Colmenero',paola:'Paola Medina',gina:'Gina Ortega'};
+  let html='';
+  for(const uid of uids){
+    const a=await getAttempts(uid);
+    html+='<div style="margin-bottom:14px"><div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px">'+names[uid]+'</div>';
+    if(a.length===0){html+='<div style="font-size:12px;color:var(--muted)">Sin intentos.</div>';}
+    else{a.slice().reverse().forEach(x=>{html+='<div class="attempt-row"><span>'+x.mod+' · '+x.fecha+'</span><span class="pill '+scoreClass(x.pct)+'">'+x.pct+'%</span></div>';});}
+    html+='</div>';
+  }
+  document.getElementById('his-content').innerHTML=html;
+}
+
+function adminTab(t){
+  ['res','det','his'].forEach(x=>{document.getElementById('tab-'+x).classList.toggle('active',x===t);document.getElementById('panel-'+x).style.display=x===t?'block':'none';});
+}
+
+async function exportAdmin(){
+  const uids=['myriam','paola','gina'];const names={myriam:'Myriam Colmenero',paola:'Paola Medina',gina:'Gina Ortega'};
+  const d=new Date().toLocaleDateString('es-MX',{day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('admin-export-msg').textContent='Generando reporte...';
+  let csv='Reporte de Capacitación — AI University Corporativo\nCiclo ERP\nFecha: '+d+'\n\nAlumna,'+MOD_NAMES.join(',')+',Promedio,Estatus\n';
+  for(const uid of uids){
+    const s=await getScores(uid);let sum=0,cnt=0,row=names[uid];
+    MOD_NAMES.forEach((m,i)=>{const p=s['M'+(i+1)];row+=','+(p!==null?p+'%':'Pendiente');if(p!==null){sum+=p;cnt++;}});
+    const avg=cnt>0?Math.round(sum/cnt):null;row+=','+(avg!==null?avg+'%':'—')+','+scoreStatus(avg);csv+=row+'\n';
+  }
+  csv+='\n\nHistorial\nAlumna,Módulo,Calificación,Fecha\n';
+  for(const uid of uids){const a=await getAttempts(uid);a.forEach(x=>{csv+=names[uid]+','+x.mod+','+x.pct+'%,'+x.fecha+'\n';});}
+  dlCSV(csv,'Reporte_AI_'+new Date().toISOString().slice(0,10)+'.csv');
+  document.getElementById('admin-export-msg').textContent='Reporte descargado.';
+}
+
+async function exportCert(){
+  const scores=await getScores(currentUser);const u=USERS[currentUser];
+  const d=new Date().toLocaleDateString('es-MX',{day:'2-digit',month:'long',year:'numeric'});
+  let sum=0,cnt=0;MOD_NAMES.forEach((m,i)=>{const p=scores['M'+(i+1)];if(p!==null){sum+=p;cnt++;}});
+  const avg=cnt>0?Math.round(sum/cnt):0;
+  let csv='CONSTANCIA DE CAPACITACIÓN — AI University Corporativo\nCiclo ERP\n\nAlumna,'+u.name+'\nFecha,'+d+'\nPromedio,'+avg+'%\nEstatus,'+(avg>=80?'Aprobado':avg>=60?'Completado':'En progreso')+'\n\nMódulo,Calificación,Estatus\n';
+  MOD_NAMES.forEach((m,i)=>{const p=scores['M'+(i+1)];csv+=m+','+scoreLabel(p)+','+scoreStatus(p)+'\n';});
+  dlCSV(csv,'Constancia_'+u.name.split(' ')[0]+'_'+new Date().toISOString().slice(0,10)+'.csv');
+  document.getElementById('cert-export-msg').textContent='Constancia descargada.';
+}
+
+function dlCSV(csv,name){
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();
+}
+
+function toggleReveal(id){const el=document.getElementById(id);if(el)el.style.display=el.style.display==='none'?'block':'none';}
+</script>
+<script>
+const SEGS_DATA=[
+  {id:'Compañía',dig:'3 dig.',val:'015',desc:'Entidad legal. Corporativo: <strong>015</strong> SAC · <strong>025</strong> ISC · <strong>042</strong> CAM'},
+  {id:'SBU',dig:'2 dig.',val:'81',desc:'Strategic Business Unit. <strong>81</strong> = Corporativo para las tres empresas.'},
+  {id:'LOC',dig:'2 dig.',val:'01',desc:'Localidad. <strong>01</strong> = Chihuahua — sede del Corporativo.'},
+  {id:'CCTO',dig:'3 dig.',val:'532',desc:'Centro de Costo. <strong>532</strong> = Dir. Finanzas. Obligatorio en cuentas 6xxxxxx.'},
+  {id:'Cuenta',dig:'7 dig.',val:'6000001',desc:'Primer dígito: 1 Activo, 2 Pasivo, 3 Capital, 4 Ingresos, 6-9 Gastos. Cuarto dígito 5 = USD.'},
+  {id:'Cliente',dig:'3 car.',val:'0GR',desc:'<strong>0GR</strong> = genérico cuando no aplica.'},
+  {id:'Filial',dig:'3 car.',val:'000',desc:'<strong>000</strong> cuando no aplica.'},
+  {id:'Edificio',dig:'4 car.',val:'0000',desc:'<strong>0000</strong> cuando no aplica. Relevante en Real Estate.'}
+];
+
+function showSegDetail(i){
+  const s=SEGS_DATA[i];
+  const d=document.getElementById('seg-detail');
+  if(d){d.style.display='block';d.innerHTML='<div style="font-size:11px;font-weight:600;color:var(--blue);margin-bottom:4px">Seg. '+(i+1)+' · '+s.id+' · '+s.dig+'</div><div style="font-size:13px;color:var(--muted);line-height:1.6">'+s.desc+'</div>';}
+}
+
+function getTeoria(n){
+  const eqs=(a,b,c)=>`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px"><div class="eq-box" style="background:var(--light);border:1.5px solid var(--mid)"><div style="font-size:10px;font-weight:600;color:var(--blue)">ACTIVO</div><div style="font-size:13px;color:var(--navy)">Lo que <strong>TIENES</strong></div></div><div style="font-size:18px;color:var(--muted)">=</div><div class="eq-box" style="background:#FDF0E8;border:1.5px solid var(--orange)"><div style="font-size:10px;font-weight:600;color:var(--orange)">PASIVO</div><div style="font-size:13px;color:var(--navy)">Lo que <strong>DEBES</strong></div></div><div style="font-size:18px;color:var(--muted)">+</div><div class="eq-box" style="background:var(--success-bg);border:1.5px solid var(--success)"><div style="font-size:10px;font-weight:600;color:var(--success)">CAPITAL</div><div style="font-size:13px;color:var(--navy)">Lo que es <strong>TUYO</strong></div></div></div>`;
+  const stepNum=(n,txt,sub)=>`<div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:10px"><div class="step-num">${n}</div><div><div style="font-size:13px;font-weight:500;color:var(--navy)">${txt}</div><div style="font-size:13px;color:var(--muted);margin-top:2px">${sub}</div></div></div>`;
+  const ej=(lbl,rows,tip)=>`<div class="card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="pill pill-blue" style="font-size:11px">Ejemplo</span><span style="font-size:13px;font-weight:500;color:var(--navy)">${lbl}</span></div>${buildAsientoMini(rows)}<div class="tip-box">${tip}</div></div>`;
+  const T={
+1:[
+{title:'¿Qué es la contabilidad?',html:`
+<div style="font-size:14px;color:var(--muted);margin-bottom:1rem;line-height:1.7">La contabilidad es el <strong style="color:var(--navy)">lenguaje de los negocios</strong>. Convierte cada movimiento de dinero en información útil para tomar decisiones.</div>
+<div class="card">
+  <div class="card-title">La ecuación fundamental</div>
+  ${eqs()}
+  <div style="display:flex;flex-direction:column;gap:6px">
+    ${[['🏦','Activo','Lo que tiene la empresa: Bancos, Clientes, Edificios'],['📄','Pasivo','Lo que debe: Proveedores, Préstamos, Impuestos'],['✅','Capital','Lo que pertenece a los socios + utilidades acumuladas']].map(x=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--lighter);border-radius:8px"><span style="font-size:20px">${x[0]}</span><div><div style="font-size:13px;font-weight:500;color:var(--navy)">${x[1]}</div><div style="font-size:12px;color:var(--muted)">${x[2]}</div></div></div>`).join('')}
+  </div>
+  <div class="tip-box">Oracle no permite registrar una póliza que no cuadre. Ese es el corazón del control contable en AI.</div>
+</div>`},
+{title:'Reglas de Cargo y Abono',html:`
+<div style="font-size:14px;color:var(--muted);margin-bottom:1rem;line-height:1.7">Cada transacción afecta al menos dos cuentas: una se <strong style="color:var(--navy)">carga</strong> y otra se <strong style="color:var(--navy)">abona</strong>. Total cargos = Total abonos siempre.</div>
+<div class="card">
+  <div class="card-title">Regla por tipo de cuenta</div>
+  <div class="rule-grid">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--navy);color:#fff;font-size:11px;font-weight:500"><div style="padding:7px 10px">Tipo</div><div style="padding:7px 10px;border-left:1px solid rgba(255,255,255,.2)">Cargo ↑ sube</div><div style="padding:7px 10px;border-left:1px solid rgba(255,255,255,.2)">Abono ↑ sube</div></div>
+    ${[['Activo 1xxxxxx','var(--lighter)','cargo-up','↑ Aumenta','cargo-dn','↓ Disminuye'],['Pasivo 2xxxxxx','var(--white)','cargo-dn','↓ Disminuye','cargo-up','↑ Aumenta'],['Capital 3xxxxxx','var(--lighter)','cargo-dn','↓ Disminuye','cargo-up','↑ Aumenta'],['Ingresos 4xxxxxx','var(--white)','cargo-dn','↓ Cancela','cargo-up','↑ Aumenta'],['Gastos 6-9xxxxxx','var(--lighter)','cargo-up','↑ Aumenta','cargo-dn','↓ Cancela']].map(r=>`<div class="rule-row" style="background:${r[1]}"><div class="rule-cell"><span class="pill pill-blue" style="font-size:10px">${r[0]}</span></div><div class="rule-cell ${r[2]}">${r[3]}</div><div class="rule-cell ${r[4]}">${r[5]}</div></div>`).join('')}
+  </div>
+  <div class="tip-box"><strong>Mnemotécnica:</strong> Activo y Gastos → cargo sube. Pasivo, Capital e Ingresos → abono sube.</div>
+</div>`},
+{title:'Asientos contables — ejemplos AI',html:`
+<div style="font-size:14px;color:var(--muted);margin-bottom:1rem;line-height:1.7">Cada póliza en Oracle tiene al menos un cargo y un abono. El total siempre cuadra.</div>
+${ej('Cobro a cliente — CAM recibe $80,000',[['1115001','BBVA USD','$80,000',''],['1125001','CxC USD','','$80,000']],'Banco sube (cargo), CxC baja (abono). Intercambio dentro del activo.')}
+${ej('Pago proveedor — ISC liquida $35,000',[['2145001','Proveedores USD','$35,000',''],['1115001','BBVA USD','','$35,000']],'Pasivo baja (cargo), banco baja (abono). Se liquida la deuda.')}
+${ej('Factura sin cobrar — SAC $150,000',[['1125001','CxC USD','$150,000',''],['4300001','Ingresos Corp.','','$150,000']],'CxC sube (cargo), ingreso sube (abono). El dinero aún no ha llegado.')}
+${ej('Nómina — ISC paga $200,000',[['6000001','Sueldos y salarios','$200,000',''],['1115001','BBVA USD','','$200,000']],'Gasto sube (cargo), banco baja (abono). Salió el dinero.')}`}
+],
+2:[
+{title:'La combinación contable AI',html:`
+<div style="font-size:14px;color:var(--muted);margin-bottom:1rem;line-height:1.7">En Oracle cada póliza usa <strong style="color:var(--navy)">8 segmentos</strong> que indican exactamente qué empresa, área y cuenta afecta.</div>
+<div class="card">
+  <div class="card-title">Toca cada segmento para ver su descripción</div>
+  <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px">${SEGS_DATA.map((s,i)=>`<div class="seg-chip" data-seg="${i}"><span style="font-size:9px;font-weight:600;color:var(--blue)">${s.id}</span><span style="font-size:12px;font-weight:700;color:var(--navy);font-family:monospace">${s.val}</span><span style="font-size:9px;color:var(--muted)">${s.dig}</span></div>`).join('<span style="color:var(--muted);font-size:12px;align-self:center">-</span>')}</div>
+  <div style="font-family:monospace;font-size:11px;font-weight:600;background:var(--navy);color:#fff;padding:10px 12px;border-radius:8px;margin-bottom:8px;word-break:break-all">015 - 81 - 01 - 532 - 6000001 - 0GR - 000 - 0000</div>
+  <div id="seg-detail" style="display:none;background:var(--light);border-left:3px solid var(--mid);border-radius:0 8px 8px 0;padding:10px 14px;font-size:13px;line-height:1.7"></div>
+  <div class="tip-box">El catálogo lo administra el <strong>Director de Finanzas</strong>. Todo cambio se solicita por correo.</div>
+</div>
+<div class="card">
+  <div class="card-title">Empresas del Corporativo — Segmento 1</div>
+  <div style="border:.5px solid var(--border);border-radius:8px;overflow:hidden">
+    <div style="display:grid;grid-template-columns:72px 1fr;background:var(--navy);color:#fff;font-size:11px;font-weight:500;padding:6px 12px"><span>Código</span><span>Empresa</span></div>
+    <div class="empresa-row"><span class="codigo-badge">015</span><span>SAC — Servicios Administrativos Corporativos</span></div>
+    <div class="empresa-row"><span class="codigo-badge">025</span><span>ISC — Industrial Services Corp.</span></div>
+    <div class="empresa-row"><span class="codigo-badge">042</span><span>CAM — Corporativo American Industries México</span></div>
+  </div>
+</div>`},
+{title:'Segmentos 2 al 8 y Centros de Costo',html:`
+<div class="card">
+  <div class="card-title">Centros de Costo del Corporativo — Segmento 4</div>
+  <div style="border:.5px solid var(--border);border-radius:8px;overflow:hidden">
+    <div style="display:grid;grid-template-columns:62px 1fr;background:var(--navy);color:#fff;font-size:11px;padding:6px 10px;font-weight:500"><span>CCTO</span><span>Descripción</span></div>
+    ${[['020','Presidencia'],['195','Dirección General'],['514','Aerochisa'],['522','LLC'],['530','Dir. Desarrollo Org./Operaciones'],['531','Dirección de Fiscal'],['532','Dirección de Finanzas'],['533','ALC']].map(c=>`<div class="ccto-row"><span class="codigo-badge" style="font-size:11px">${c[0]}</span><span>${c[1]}</span></div>`).join('')}
+  </div>
+</div>
+<div class="card">
+  <div class="card-title">Reglas clave de los segmentos</div>
+  ${[['CCTO solo en cuentas 6xxxxxx','Los activos, pasivos, capital e ingresos no requieren CCTO. Por eso la cuenta de Bancos lleva CCTO=000.','var(--light)','var(--mid)'],['Cuarto dígito 5 = USD','La cuenta 1115001 Bancos USD tiene el 5 en cuarta posición. La 1110001 sería MXN.','#FDF0E8','var(--orange)'],['SBU 81 = Corporativo siempre','Las tres empresas usan SBU 81 para todas sus pólizas del Corporativo.','var(--success-bg)','var(--success)']].map(r=>`<div style="padding:10px 12px;background:${r[2]};border-radius:8px;border-left:3px solid ${r[3]};margin-bottom:8px"><div style="font-size:13px;font-weight:500;color:var(--navy);margin-bottom:3px">${r[0]}</div><div style="font-size:13px;color:var(--muted)">${r[1]}</div></div>`).join('')}
+</div>`},
+{title:'Ejercicios — descifra la combinación',html:`
+<div style="font-size:14px;color:var(--muted);margin-bottom:1rem;line-height:1.7">Lee cada combinación real y toca "Ver análisis".</div>
+${[
+{tit:'Nómina Dir. Finanzas — CAM',comb:'042-81-01-532-6000001-0GR-000-0000',rows:[['042','CAM — Corporativo American Industries México'],['81','SBU: Corporativo'],['01','LOC: Chihuahua'],['532','CCTO: Dirección de Finanzas'],['6000001','Sueldos y salarios (gasto)'],['0GR/000/0000','No aplican']]},
+{tit:'Banco USD — SAC',comb:'015-81-01-000-1115001-0GR-000-0000',rows:[['015','SAC — Servicios Administrativos Corporativos'],['81','SBU: Corporativo'],['01','LOC: Chihuahua'],['000','CCTO: No aplica (activo)'],['1115001','Bancos USD (cuarto dígito 5 = USD)'],['0GR/000/0000','No aplican']]},
+{tit:'Factura proveedor — ISC Dir. Fiscal',comb:'025-81-01-531-6006130-0GR-000-0000',rows:[['025','ISC — Industrial Services Corp.'],['81','SBU: Corporativo'],['01','LOC: Chihuahua'],['531','CCTO: Dirección de Fiscal'],['6006130','Mtto. Edificio (gasto)'],['0GR/000/0000','No aplican']]},
+].map((e,i)=>`<div class="card"><div style="font-size:13px;font-weight:500;color:var(--navy);margin-bottom:6px">${e.tit}</div><div style="font-family:monospace;font-size:11px;font-weight:600;background:var(--navy);color:#fff;padding:8px 12px;border-radius:8px;margin-bottom:8px;word-break:break-all">${e.comb}</div><button class="btn btn-sm" onclick="toggleReveal('ej2_${i}')">👁 Ver análisis</button><div id="ej2_${i}" style="display:none;margin-top:10px">${e.rows.map(r=>`<div class="row-seg"><span class="seg-badge">${r[0]}</span><span style="color:var(--muted)">${r[1]}</span></div>`).join('')}</div></div>`).join('')}`}
+],
+3:[
+{title:'¿Qué es la Balanza de Comprobación?',html:`
+<div style="font-size:14px;color:var(--muted);margin-bottom:1rem;line-height:1.7">La Balanza es el <strong style="color:var(--navy)">reporte madre</strong> de la contabilidad. Resume todos los movimientos del período y verifica que cargos = abonos.</div>
+<div class="card">
+  <div class="card-title">¿Para qué sirve?</div>
+  ${[['✓ Verificar que cuadra','Total cargos = Total abonos en todo momento','var(--success-bg)','var(--success)'],['📋 Base para estados financieros','De ella se extraen el Balance, el EDORES y el Flujo','var(--lighter)','var(--border)'],['🔍 Detectar errores','Si no cuadra, hay un error contable que corregir','#FEF3E2','var(--orange)']].map(i=>`<div style="padding:9px 12px;background:${i[2]};border-radius:8px;border-left:3px solid ${i[3]};margin-bottom:8px"><div style="font-size:13px;font-weight:500;color:var(--navy)">${i[0]}</div><div style="font-size:13px;color:var(--muted)">${i[1]}</div></div>`).join('')}
+</div>
+<div class="card">
+  <div class="card-title">Saldo normal por tipo de cuenta</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div style="background:var(--light);border-radius:8px;padding:10px;text-align:center;border:1px solid var(--mid)"><div style="font-size:11px;font-weight:600;color:var(--blue);margin-bottom:4px">SALDO DEUDOR (D)</div><div style="font-size:13px;color:var(--navy)">Activo · Gastos</div><div style="font-size:12px;color:var(--muted);margin-top:4px">Más cargos que abonos</div></div>
+    <div style="background:#FDF0E8;border-radius:8px;padding:10px;text-align:center;border:1px solid var(--orange)"><div style="font-size:11px;font-weight:600;color:var(--orange);margin-bottom:4px">SALDO ACREEDOR (A)</div><div style="font-size:13px;color:var(--navy)">Pasivo · Capital · Ingresos</div><div style="font-size:12px;color:var(--muted);margin-top:4px">Más abonos que cargos</div></div>
+  </div>
+  <div class="tip-box">Un Activo con saldo A o un Pasivo con saldo D es señal de error o situación atípica que debe investigarse.</div>
+</div>`},
+{title:'Balanza de SAC — Enero 2025',html:`
+<div style="font-size:14px;color:var(--muted);margin-bottom:1rem;line-height:1.7">Balanza simplificada de SAC enero. Observa los saldos naturales de cada tipo de cuenta.</div>
+<div class="card" style="padding:0;overflow:hidden">
+  <div style="background:var(--navy);color:#fff;padding:8px 14px;font-size:12px;font-weight:500">Balanza — SAC · Enero 2025 · SBU 81 · LOC 01</div>
+  <div style="overflow-x:auto"><table class="balanza-table">
+    <tr><th style="text-align:left">Cuenta</th><th style="text-align:left">Descripción</th><th>Saldo Ini.</th><th>Cargos</th><th>Abonos</th><th>Saldo Final</th><th>D/A</th></tr>
+    <tr><td colspan="7" class="bal-section">ACTIVO</td></tr>
+    <tr><td>1115001</td><td>Bancos USD</td><td>850,000</td><td class="td-cargo">120,000</td><td class="td-abono">35,000</td><td class="saldo-d">935,000</td><td class="saldo-d">D</td></tr>
+    <tr><td>1125001</td><td>Cuentas x Cobrar</td><td>200,000</td><td class="td-cargo">150,000</td><td class="td-abono">80,000</td><td class="saldo-d">270,000</td><td class="saldo-d">D</td></tr>
+    <tr><td colspan="7" class="bal-section">PASIVO</td></tr>
+    <tr><td>2145001</td><td>Proveedores USD</td><td>180,000</td><td class="td-cargo">35,000</td><td class="td-abono">45,000</td><td class="saldo-a">190,000</td><td class="saldo-a">A</td></tr>
+    <tr><td>2155001</td><td>Impuestos x Pagar</td><td>40,000</td><td class="td-cargo">0</td><td class="td-abono">12,000</td><td class="saldo-a">52,000</td><td class="saldo-a">A</td></tr>
+    <tr><td colspan="7" class="bal-section">CAPITAL</td></tr>
+    <tr><td>3010001</td><td>Capital Social</td><td>600,000</td><td>0</td><td>0</td><td class="saldo-a">600,000</td><td class="saldo-a">A</td></tr>
+    <tr><td colspan="7" class="bal-section">INGRESOS</td></tr>
+    <tr><td>4300001</td><td>Ingresos Corporativo</td><td>0</td><td>0</td><td class="td-abono">150,000</td><td class="saldo-a">150,000</td><td class="saldo-a">A</td></tr>
+    <tr><td colspan="7" class="bal-section">GASTOS</td></tr>
+    <tr><td>6000001</td><td>Sueldos y Salarios</td><td>0</td><td class="td-cargo">200,000</td><td>0</td><td class="saldo-d">200,000</td><td class="saldo-d">D</td></tr>
+    <tr><td>6006130</td><td>Mtto. Edificio</td><td>0</td><td class="td-cargo">45,000</td><td>0</td><td class="saldo-d">45,000</td><td class="saldo-d">D</td></tr>
+    <tr class="bal-total"><td colspan="2">TOTALES</td><td>1,870,000</td><td>550,000</td><td>322,000</td><td>2,192,000</td><td>—</td></tr>
+  </table></div>
+</div>`},
+{title:'Cómo leer la Balanza en Oracle',html:`
+<div style="font-size:14px;color:var(--muted);margin-bottom:1rem;line-height:1.7">En Oracle GL filtra por empresa, SBU, localidad, período y CCTO para analizar la balanza.</div>
+<div class="card">
+  <div class="card-title">Pasos para analizar una balanza</div>
+  ${stepNum('1','Verifica el encabezado','Empresa (015/025/042), período, SBU (81), LOC (01)')}
+  ${stepNum('2','Revisa las secciones','Activo → Pasivo → Capital → Ingresos → Gastos')}
+  ${stepNum('3','Valida saldos naturales','Activo y Gastos = D. Pasivo, Capital e Ingresos = A')}
+  ${stepNum('4','Detecta anormalidades','Saldo contrario al natural = error o situación atípica')}
+  ${stepNum('5','Construye estados financieros','Cuentas 1-3 → Balance. Cuentas 4-9 → EDORES')}
+</div>
+<div class="card">
+  <div class="card-title">Ejercicio — Detecta el error en ISC</div>
+  <div style="overflow-x:auto"><table class="balanza-table">
+    <tr><th style="text-align:left">Cuenta</th><th style="text-align:left">Descripción</th><th>Saldo Final</th><th>D/A</th></tr>
+    <tr><td>1115001</td><td>Bancos USD</td><td class="saldo-d">450,000</td><td class="saldo-d">D</td></tr>
+    <tr><td>2145001</td><td>Proveedores USD</td><td class="saldo-a">190,000</td><td class="saldo-a">A</td></tr>
+    <tr style="background:#FAEAEA"><td>2155001</td><td>Impuestos x Pagar</td><td style="color:var(--error);font-weight:700">-8,000</td><td style="color:var(--error);font-weight:700">D</td></tr>
+    <tr><td>4300001</td><td>Ingresos Corporativo</td><td class="saldo-a">200,000</td><td class="saldo-a">A</td></tr>
+    <tr><td>6000001</td><td>Sueldos</td><td class="saldo-d">180,000</td><td class="saldo-d">D</td></tr>
+  </table></div>
+  <div class="tip-box" style="border-color:var(--orange)">⚠ <strong>2155001 Impuestos x Pagar</strong> tiene saldo Deudor (-$8,000). Un pasivo con saldo deudor indica sobrepago o registro equivocado — requiere investigación.</div>
+</div>`}
+],
+4:[
+{title:'¿Qué es el Balance General?',html:`
+<div style="font-size:14px;color:var(--muted);margin-bottom:1rem;line-height:1.7">El Balance General es una <strong style="color:var(--navy)">fotografía financiera</strong> al cierre de un período. A diferencia del EDORES (película del período), el Balance muestra una fecha específica.</div>
+<div class="card">
+  <div class="card-title">Las tres partes del Balance</div>
+  ${eqs()}
+  ${[['1xxxxxx','Activo','Bancos · CxC · Activos Fijos','var(--light)','var(--mid)','var(--blue)'],['2xxxxxx','Pasivo','Proveedores · Préstamos · Impuestos x Pagar','#FDF0E8','var(--orange)','var(--orange)'],['3xxxxxx','Capital','Capital Social · Resultados Anteriores · Resultado del Ejercicio','var(--success-bg)','var(--success)','var(--success)']].map(c=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:${c[3]};border-radius:8px;border-left:3px solid ${c[4]};margin-bottom:6px"><span style="font-family:monospace;font-size:11px;font-weight:600;color:${c[5]};min-width:58px">${c[0]}</span><span style="font-size:13px;color:var(--muted)"><strong style="color:var(--navy)">${c[1]}</strong> — ${c[2]}</span></div>`).join('')}
+  <div class="tip-box">El Resultado del Ejercicio en Capital = la Utilidad Neta del EDORES. Es el puente que conecta ambos estados.</div>
+</div>`},
+{title:'Balance General de CAM — Enero 2025',html:`
+<div style="font-size:14px;color:var(--muted);margin-bottom:1rem;line-height:1.7">Balance simplificado de CAM al 31 de enero 2025.</div>
+<div class="card" style="padding:0;overflow:hidden">
+  <div style="background:var(--navy);color:#fff;padding:8px 14px"><div style="font-size:12px;font-weight:600">Balance General — CAM · Al 31 enero 2025</div><div style="font-size:10px;opacity:.6">Corporativo American Industries México (cifras en MXN)</div></div>
+  <table class="bg-table">
+    <tr><td colspan="2" class="bg-section">ACTIVO</td></tr>
+    <tr><td colspan="2" style="background:var(--lighter);font-weight:600;font-size:11px;padding:4px 10px;color:var(--navy)">Activo Circulante</td></tr>
+    <tr><td style="padding-left:16px;color:var(--muted)">Bancos USD BBVA</td><td style="color:var(--blue);font-weight:500">$935,000</td></tr>
+    <tr><td style="padding-left:16px;color:var(--muted)">Cuentas x Cobrar USD</td><td style="color:var(--blue);font-weight:500">$270,000</td></tr>
+    <tr><td style="padding-left:16px;color:var(--muted)">Anticipo a Proveedores</td><td style="color:var(--blue);font-weight:500">$70,000</td></tr>
+    <tr class="bg-subtotal"><td style="padding-left:10px">Total Activo Circulante</td><td>$1,275,000</td></tr>
+    <tr><td colspan="2" style="background:var(--lighter);font-weight:600;font-size:11px;padding:4px 10px;color:var(--navy)">Activo Fijo</td></tr>
+    <tr><td style="padding-left:16px;color:var(--muted)">Edificios y Mejoras</td><td style="color:var(--blue);font-weight:500">$2,500,000</td></tr>
+    <tr><td style="padding-left:16px;color:var(--muted)">Depreciación Acumulada</td><td style="color:var(--error)">($420,000)</td></tr>
+    <tr class="bg-subtotal"><td style="padding-left:10px">Total Activo Fijo Neto</td><td>$2,460,000</td></tr>
+    <tr class="bg-total"><td style="padding:8px 10px">TOTAL ACTIVO</td><td>$3,735,000</td></tr>
+    <tr><td colspan="2" class="bg-section">PASIVO</td></tr>
+    <tr><td style="padding-left:16px;color:var(--muted)">Proveedores USD</td><td style="color:var(--orange);font-weight:500">$190,000</td></tr>
+    <tr><td style="padding-left:16px;color:var(--muted)">Impuestos x Pagar</td><td style="color:var(--orange);font-weight:500">$52,000</td></tr>
+    <tr><td style="padding-left:16px;color:var(--muted)">Préstamo Bancario LP</td><td style="color:var(--orange);font-weight:500">$930,000</td></tr>
+    <tr class="bg-subtotal"><td style="padding-left:10px;font-weight:700">TOTAL PASIVO</td><td>$1,172,000</td></tr>
+    <tr><td colspan="2" class="bg-section">CAPITAL</td></tr>
+    <tr><td style="padding-left:16px;color:var(--muted)">Capital Social</td><td style="color:var(--success);font-weight:500">$2,000,000</td></tr>
+    <tr><td style="padding-left:16px;color:var(--muted)">Resultados Anteriores</td><td style="color:var(--success);font-weight:500">$318,000</td></tr>
+    <tr><td style="padding-left:16px;color:var(--muted)"><strong>Resultado del Ejercicio ←</strong></td><td style="color:var(--success);font-weight:600">$245,000</td></tr>
+    <tr class="bg-subtotal"><td style="padding-left:10px;font-weight:700">TOTAL CAPITAL</td><td>$2,563,000</td></tr>
+    <tr class="bg-total"><td style="padding:8px 10px">TOTAL PASIVO + CAPITAL</td><td>$3,735,000</td></tr>
+  </table>
+</div>
+<div style="background:var(--success-bg);border-radius:8px;padding:8px 12px;text-align:center;font-size:13px;color:var(--success);font-weight:500;margin-top:10px">✓ $3,735,000 = $1,172,000 + $2,563,000 — La ecuación cuadra</div>`},
+{title:'Cómo analizar el Balance',html:`
+<div class="card">
+  <div class="card-title">Indicadores clave — CAM Enero 2025</div>
+  ${[['Capital de Trabajo','= Activo Circulante − Pasivo CP = $1,275,000 − $372,000 = <strong style="color:var(--success)">$903,000</strong>','CAM tiene suficiente liquidez para cubrir sus obligaciones de corto plazo.'],['Razón de Endeudamiento','= Pasivo / Activo = $1,172,000 / $3,735,000 = <strong>31%</strong>','Solo el 31% de los activos está financiado con deuda. Nivel saludable.'],['Resultado del Ejercicio','Los <strong>$245,000</strong> en Capital vienen del EDORES de enero.','Este número conecta el Balance con el Estado de Resultados.']].map(i=>`<div class="indicator-box"><div class="ind-header">${i[0]}</div><div class="ind-body">${i[1]}<br><span style="font-size:12px">${i[2]}</span></div></div>`).join('')}
+  <div class="tip-box">Oracle incluye libros en <strong>MXN</strong> y en <strong>USD</strong>. Gina trabaja ambos para la consolidación USGAAP de CAM.</div>
+</div>
+<div class="card">
+  <div class="card-title">Clasifica estas cuentas — toca para ver</div>
+  ${[['Bancos USD BBVA','Activo Circulante'],['Proveedores USD','Pasivo Corto Plazo'],['Resultado del Ejercicio','Capital'],['Edificios y Mejoras','Activo Fijo'],['Préstamo Bancario LP','Pasivo Largo Plazo']].map((c,i)=>`<div class="reveal-item"><div class="reveal-header" onclick="toggleReveal('cl4_${i}')"><span style="font-size:13px;color:var(--navy)">${c[0]}</span><span style="font-size:12px;color:var(--mid)">Ver sección ▾</span></div><div id="cl4_${i}" style="display:none;padding:8px 12px;background:var(--light);font-size:13px;font-weight:500;color:var(--blue)">→ ${c[1]}</div></div>`).join('')}
+</div>`}
+],
+5:[
+{title:'¿Qué es el EDORES?',html:`
+<div style="font-size:14px;color:var(--muted);margin-bottom:1rem;line-height:1.7">El <strong style="color:var(--navy)">Estado de Resultados (EDORES)</strong> muestra si la empresa ganó o perdió en el período. Es la película; el Balance es la fotografía.</div>
+<div class="card">
+  <div class="card-title">De ingresos a utilidad neta</div>
+  ${[['Ingresos','Lo facturado en el período — cuentas 4xxxxxx','+$500,000','var(--success-bg)','var(--success)'],['(-) Costo de Servicios','Costo directo — cuentas 5xxxxxx','-$120,000','#FDF0E8','var(--orange)'],['= Utilidad Bruta','Ingresos menos costo','$380,000','var(--lighter)','var(--navy)'],['(-) Gastos de Operación','Sueldos, mtto — cuentas 6xxxxxx por CCTO','-$245,000','#FDF0E8','var(--orange)'],['= Utilidad de Operación','Antes de gastos financieros','$135,000','var(--lighter)','var(--navy)'],['(-) Gastos Fin. e Impuestos','Intereses, ISR — cuentas 7-9xxxxxx','-$45,000','#FDF0E8','var(--orange)']].map(s=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:${s[3]};border-radius:6px;margin-bottom:3px"><div><div style="font-size:13px;font-weight:500;color:var(--navy)">${s[0]}</div><div style="font-size:11px;color:var(--muted)">${s[1]}</div></div><div style="font-family:monospace;font-size:13px;font-weight:600;color:${s[4]}">${s[2]}</div></div>`).join('')}
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--success-bg);border:2px solid var(--success);border-radius:8px;margin-top:4px"><div><div style="font-size:13px;font-weight:700;color:var(--success)">= Utilidad Neta del Ejercicio</div><div style="font-size:12px;color:var(--muted)">Pasa al Capital del Balance como Resultado del Ejercicio</div></div><div style="font-family:monospace;font-size:16px;font-weight:700;color:var(--success)">$90,000</div></div>
+  <div class="tip-box">En AI el EDORES se presenta comparado vs <strong>Budget</strong> y <strong>Forecast</strong> en la junta mensual de resultados.</div>
+</div>`},
+{title:'EDORES de CAM — Enero 2025',html:`
+<div class="card" style="padding:0;overflow:hidden">
+  <div style="background:var(--navy);color:#fff;padding:8px 14px;font-size:12px;font-weight:600">Estado de Resultados — CAM · Enero 2025 · Real vs Budget</div>
+  <div style="overflow-x:auto"><table class="ed-table">
+    <tr><th>Concepto</th><th>Real</th><th>Budget</th><th>Var.</th></tr>
+    <tr><td colspan="4" class="ed-section">INGRESOS</td></tr>
+    <tr><td style="padding-left:14px;color:var(--muted);font-size:11px">Ingresos Corporativo</td><td class="in-val">$480,000</td><td>$450,000</td><td class="var-pos">+$30K ✓</td></tr>
+    <tr><td style="padding-left:14px;color:var(--muted);font-size:11px">Otros Ingresos</td><td class="in-val">$20,000</td><td>$25,000</td><td class="var-neg">-$5K</td></tr>
+    <tr class="ed-total"><td style="font-weight:700">TOTAL INGRESOS</td><td>$500,000</td><td>$475,000</td><td class="var-pos">+$25K ✓</td></tr>
+    <tr><td colspan="4" class="ed-section">COSTO DE SERVICIOS</td></tr>
+    <tr><td style="padding-left:14px;color:var(--muted);font-size:11px">Costo Directo</td><td class="out-val">$120,000</td><td>$130,000</td><td class="var-pos">-$10K ✓</td></tr>
+    <tr class="ed-total"><td style="font-weight:700">UTILIDAD BRUTA</td><td>$380,000</td><td>$345,000</td><td class="var-pos">+$35K ✓</td></tr>
+    <tr><td colspan="4" class="ed-section">GASTOS DE OPERACIÓN</td></tr>
+    <tr><td colspan="4" class="ed-sub">532 · Dirección de Finanzas</td></tr>
+    <tr><td style="padding-left:20px;color:var(--muted);font-size:11px">6000001 Sueldos</td><td class="out-val">$120,000</td><td>$120,000</td><td style="color:var(--muted)">$0</td></tr>
+    <tr><td style="padding-left:20px;color:var(--muted);font-size:11px">6006130 Mtto. Edificio</td><td class="out-val">$45,000</td><td>$40,000</td><td class="var-neg">+$5K ✗</td></tr>
+    <tr><td colspan="4" class="ed-sub">020 · Presidencia</td></tr>
+    <tr><td style="padding-left:20px;color:var(--muted);font-size:11px">6000001 Sueldos</td><td class="out-val">$80,000</td><td>$80,000</td><td style="color:var(--muted)">$0</td></tr>
+    <tr class="ed-total"><td style="font-weight:700">TOTAL GASTOS OP.</td><td>$245,000</td><td>$240,000</td><td class="var-neg">+$5K ✗</td></tr>
+    <tr class="ed-total"><td style="font-weight:700">UTILIDAD DE OPERACIÓN</td><td>$135,000</td><td>$105,000</td><td class="var-pos">+$30K ✓</td></tr>
+    <tr><td colspan="4" class="ed-section">GASTOS FINANCIEROS E IMPUESTOS</td></tr>
+    <tr><td style="padding-left:14px;color:var(--muted);font-size:11px">Intereses + ISR</td><td class="out-val">$45,000</td><td>$48,000</td><td class="var-pos">-$3K ✓</td></tr>
+    <tr class="ed-result"><td>UTILIDAD NETA</td><td style="color:#90EE90">$90,000</td><td>$57,000</td><td style="color:#90EE90">+$33K ✓</td></tr>
+  </table></div>
+</div>`},
+{title:'Cómo interpretar el EDORES',html:`
+<div class="card">
+  <div class="card-title">Preguntas clave al revisar el EDORES</div>
+  ${stepNum('1','¿Ingresos sobre o bajo budget?','Real > Budget en ingresos = ✓ favorable.')}
+  ${stepNum('2','¿Qué CCTO se pasó de budget?','El detalle por CCTO identifica exactamente qué área gastó de más.')}
+  ${stepNum('3','¿Cuál es el margen de utilidad?','CAM enero: $90,000 / $500,000 = 18%')}
+  ${stepNum('4','¿La utilidad pasa al Balance?','Sí — Utilidad Neta del EDORES = Resultado del Ejercicio en Capital.')}
+  <div class="tip-box">CAM se pasó en CCTO 532 Mtto. Edificio (+$5,000 sobre budget) pero lo compensó con ingresos y costos favorables.</div>
+</div>
+<div class="card">
+  <div class="card-title">Ejercicio — Analiza ISC enero</div>
+  <div style="background:var(--lighter);border-radius:8px;padding:10px;font-size:13px;margin-bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:4px"><div><span style="color:var(--muted)">Ingresos:</span> <strong>$320,000</strong></div><div><span style="color:var(--muted)">Budget:</span> <strong>$350,000</strong></div><div><span style="color:var(--muted)">Costo:</span> <strong>$80,000</strong></div><div><span style="color:var(--muted)">Gastos Op.:</span> <strong>$160,000</strong></div><div><span style="color:var(--muted)">Gtos Fin.:</span> <strong>$30,000</strong></div><div><span style="color:var(--muted)">Budget Ut.:</span> <strong>$65,000</strong></div></div>
+  ${[['Utilidad Bruta','$320,000 − $80,000 = $240,000'],['Utilidad Operación','$240,000 − $160,000 = $80,000'],['Utilidad Neta','$80,000 − $30,000 = $50,000'],['¿Cumplió budget?','No. Real $50,000 vs Budget $65,000 = -$15,000. Ingresos bajos (-$30,000).'],['Margen','$50,000 / $320,000 = 15.6%']].map((e,i)=>`<div class="reveal-item"><div class="reveal-header" onclick="toggleReveal('isc5_${i}')"><span style="font-size:13px;color:var(--navy);font-weight:500">${e[0]}</span><span style="font-size:12px;color:var(--mid)">Ver ▾</span></div><div id="isc5_${i}" style="display:none;padding:8px 12px;font-size:13px;color:var(--blue);font-weight:500">= ${e[1]}</div></div>`).join('')}
+</div>`}
+],
+6:[
+{title:'¿Qué es el Flujo de Efectivo?',html:`
+<div style="font-size:14px;color:var(--muted);margin-bottom:1rem;line-height:1.7">El Flujo muestra <strong style="color:var(--navy)">de dónde entró el dinero y en qué se gastó</strong>. Una empresa puede tener utilidad y quedarse sin efectivo.</div>
+<div class="card">
+  <div class="card-title">Las tres actividades del Flujo</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+    <div class="act-box" style="background:var(--light);border-color:var(--mid)"><div style="font-size:11px;font-weight:600;color:var(--blue);margin-bottom:4px">OPERACIÓN ⚙️</div><div style="font-size:12px;color:var(--muted);line-height:1.6">Cobros a clientes, pagos a proveedores, nómina, impuestos</div></div>
+    <div class="act-box" style="background:#FDF0E8;border-color:var(--orange)"><div style="font-size:11px;font-weight:600;color:var(--orange);margin-bottom:4px">INVERSIÓN 🏗️</div><div style="font-size:12px;color:var(--muted);line-height:1.6">Compra/venta de activos fijos: equipos, edificios</div></div>
+    <div class="act-box" style="background:var(--success-bg);border-color:var(--success)"><div style="font-size:11px;font-weight:600;color:var(--success);margin-bottom:4px">FINANCIAMIENTO 🏦</div><div style="font-size:12px;color:var(--muted);line-height:1.6">Préstamos, pago de deuda, aportaciones de capital</div></div>
+  </div>
+  <div style="background:var(--navy);border-radius:8px;padding:8px 12px;text-align:center;color:#fff;font-size:12px;font-weight:500">Saldo Final = Saldo Inicial + Operación + Inversión + Financiamiento</div>
+  <div class="tip-box">Myriam revisa el flujo a diario para asegurar que hay efectivo aunque el EDORES muestre utilidad.</div>
+</div>`},
+{title:'Flujo de Efectivo de SAC — Enero 2025',html:`
+<div class="card" style="padding:0;overflow:hidden">
+  <div style="background:var(--navy);color:#fff;padding:8px 14px;font-size:12px;font-weight:600">Flujo de Efectivo — SAC · Enero 2025</div>
+  <table class="flujo-table">
+    <tr><td colspan="2" class="fl-section">ACTIVIDADES DE OPERACIÓN</td></tr>
+    <tr><td style="padding-left:14px;color:var(--muted);font-size:12px">Cobros a clientes</td><td class="fl-in">+$480,000</td></tr>
+    <tr><td style="padding-left:14px;color:var(--muted);font-size:12px">Pagos a proveedores</td><td class="fl-out">-$155,000</td></tr>
+    <tr><td style="padding-left:14px;color:var(--muted);font-size:12px">Pago de nómina</td><td class="fl-out">-$200,000</td></tr>
+    <tr><td style="padding-left:14px;color:var(--muted);font-size:12px">Pago de impuestos</td><td class="fl-out">-$40,000</td></tr>
+    <tr><td style="padding-left:14px;color:var(--muted);font-size:12px">Otros pagos</td><td class="fl-out">-$25,000</td></tr>
+    <tr class="fl-total"><td style="padding-left:8px">Flujo Neto de Operación</td><td style="color:var(--success)">+$60,000</td></tr>
+    <tr><td colspan="2" class="fl-section">ACTIVIDADES DE INVERSIÓN</td></tr>
+    <tr><td style="padding-left:14px;color:var(--muted);font-size:12px">Compra equipo de cómputo</td><td class="fl-out">-$85,000</td></tr>
+    <tr><td style="padding-left:14px;color:var(--muted);font-size:12px">Mejoras a instalaciones</td><td class="fl-out">-$30,000</td></tr>
+    <tr class="fl-total"><td style="padding-left:8px">Flujo Neto de Inversión</td><td style="color:var(--error)">-$115,000</td></tr>
+    <tr><td colspan="2" class="fl-section">ACTIVIDADES DE FINANCIAMIENTO</td></tr>
+    <tr><td style="padding-left:14px;color:var(--muted);font-size:12px">Disposición línea de crédito BBVA</td><td class="fl-in">+$200,000</td></tr>
+    <tr><td style="padding-left:14px;color:var(--muted);font-size:12px">Pago de principal</td><td class="fl-out">-$50,000</td></tr>
+    <tr><td style="padding-left:14px;color:var(--muted);font-size:12px">Pago de intereses</td><td class="fl-out">-$25,000</td></tr>
+    <tr class="fl-total"><td style="padding-left:8px">Flujo Neto de Financiamiento</td><td style="color:var(--success)">+$125,000</td></tr>
+    <tr style="background:var(--lighter)"><td style="font-weight:600;padding:6px 10px">Saldo Inicial (1 ene)</td><td style="text-align:right;font-family:monospace;font-weight:600">$865,000</td></tr>
+    <tr style="background:var(--lighter)"><td style="font-weight:600;padding:6px 10px">Incremento Neto</td><td style="text-align:right;font-family:monospace;font-weight:600;color:var(--success)">+$70,000</td></tr>
+    <tr class="fl-grand"><td style="padding:8px 10px">Saldo Final Bancos (31 ene)</td><td style="text-align:right;font-family:monospace;font-size:14px;color:#90EE90">$935,000</td></tr>
+  </table>
+</div>
+<div style="background:var(--success-bg);border-radius:8px;padding:8px 12px;text-align:center;font-size:13px;color:var(--success);font-weight:500;margin-top:8px">✓ Saldo Final del Flujo ($935,000) = Bancos en el Balance ($935,000)</div>`},
+{title:'Cómo interpretar el Flujo',html:`
+<div class="card">
+  <div class="card-title">Señales del flujo de SAC</div>
+  ${[['✓ Operación +$60,000 — positivo','var(--success-bg)','var(--success)','El negocio por sí solo genera caja. Es la señal más importante de salud financiera.'],['⚠ Inversión -$115,000 — normal al crecer','#FEF3E2','var(--orange)','Invertir en equipos es normal. Negativo en inversión es esperado cuando se renueva activo fijo.'],['ℹ Financiamiento +$125,000 — vigilar deuda','var(--light)','var(--blue)','Útil a corto plazo pero hay que monitorear el nivel de endeudamiento.'],['✗ Si operación fuera negativa — alerta crítica','var(--error-bg)','var(--error)','El negocio consumiría más efectivo del que genera, aunque el EDORES muestre utilidad.']].map(s=>`<div style="padding:9px 12px;background:${s[1]};border-radius:8px;border-left:3px solid ${s[2]};margin-bottom:8px"><div style="font-size:13px;font-weight:600;color:${s[2]};margin-bottom:2px">${s[0]}</div><div style="font-size:13px;color:var(--muted)">${s[3]}</div></div>`).join('')}
+</div>
+<div class="card">
+  <div class="card-title">Los 3 estados conectados</div>
+  ${[['E','EDORES','Utilidad Neta → Resultado del Ejercicio en Capital del Balance','var(--success)','var(--success-bg)'],['B','Balance','Saldo de Bancos viene del Flujo. Activo = Pasivo + Capital.','var(--navy)','var(--light)'],['F','Flujo','Saldo Final = Bancos en Balance. Explica el movimiento de caja.','var(--orange)','#FDF0E8']].map((s,i)=>`${i>0?'<div style="text-align:center;font-size:14px;color:var(--muted)">↕</div>':''}<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:${s[4]};border-radius:8px"><div style="width:30px;height:30px;background:${s[3]};border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0">${s[0]}</div><div><div style="font-size:13px;font-weight:500;color:var(--navy)">${s[1]}</div><div style="font-size:12px;color:var(--muted)">${s[2]}</div></div></div>`).join('')}
+  <div class="tip-box">Gina prepara los 3 estados cada mes. Bancos del Balance debe coincidir con Saldo Final del Flujo — si no, hay un error.</div>
+</div>`}
+],
+7:[
+{title:'Los 3 estados conectados — mapa completo',html:`
+<div style="font-size:14px;color:var(--muted);margin-bottom:1rem;line-height:1.7">Los tres estados cuentan juntos la historia financiera completa de AI Corporativo.</div>
+<div class="card">
+  <div style="background:var(--success-bg);border:1.5px solid var(--success);border-radius:8px;padding:12px;margin-bottom:6px">
+    <div style="font-size:11px;font-weight:600;color:var(--success);margin-bottom:6px">EDORES — Período Enero 2025</div>
+    <div style="font-size:13px;display:flex;justify-content:space-between;padding:3px 0;border-bottom:.5px solid var(--border)"><span style="color:var(--muted)">Ingresos</span><span style="color:var(--success)">+$500,000</span></div>
+    <div style="font-size:13px;display:flex;justify-content:space-between;padding:3px 0;border-bottom:.5px solid var(--border)"><span style="color:var(--muted)">Gastos totales</span><span style="color:var(--orange)">-$410,000</span></div>
+    <div style="font-size:13px;display:flex;justify-content:space-between;padding:6px 0"><span style="font-weight:600;color:var(--navy)">Utilidad Neta</span><span style="font-weight:700;color:var(--success)">$90,000 →</span></div>
+  </div>
+  <div style="text-align:center;font-size:12px;color:var(--muted);padding:3px">↓ Utilidad Neta → Capital del Balance</div>
+  <div style="background:var(--light);border:1.5px solid var(--mid);border-radius:8px;padding:12px;margin-bottom:6px">
+    <div style="font-size:11px;font-weight:600;color:var(--blue);margin-bottom:6px">BALANCE — Al 31 enero 2025</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px">
+      <div><div style="font-weight:600;color:var(--navy);margin-bottom:3px">ACTIVO</div><div style="display:flex;justify-content:space-between;padding:2px 0;border-bottom:.5px solid var(--border)"><span style="color:var(--muted)">Bancos ←</span><span>$935,000</span></div><div style="display:flex;justify-content:space-between;padding:2px 0"><span style="color:var(--muted)">Otros</span><span>$2,800,000</span></div><div style="display:flex;justify-content:space-between;padding:3px 0;font-weight:700;border-top:.5px solid var(--border);margin-top:2px"><span>Total</span><span>$3,735,000</span></div></div>
+      <div><div style="font-weight:600;color:var(--navy);margin-bottom:3px">PASIVO + CAPITAL</div><div style="display:flex;justify-content:space-between;padding:2px 0;border-bottom:.5px solid var(--border)"><span style="color:var(--muted)">Pasivos</span><span>$1,172,000</span></div><div style="display:flex;justify-content:space-between;padding:2px 0;border-bottom:.5px solid var(--border)"><span style="color:var(--muted)">Capital Social</span><span>$2,318,000</span></div><div style="display:flex;justify-content:space-between;padding:2px 0;color:var(--success);font-weight:600"><span>Resultado ←</span><span>$90,000 ←</span></div><div style="display:flex;justify-content:space-between;padding:3px 0;font-weight:700;border-top:.5px solid var(--border);margin-top:2px"><span>Total</span><span>$3,735,000</span></div></div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:12px;color:var(--muted);padding:3px">↓ Saldo de Bancos = Saldo Final del Flujo</div>
+  <div style="background:#FDF0E8;border:1.5px solid var(--orange);border-radius:8px;padding:12px">
+    <div style="font-size:11px;font-weight:600;color:var(--orange);margin-bottom:6px">FLUJO DE EFECTIVO — Enero 2025</div>
+    <div style="font-size:13px;display:flex;justify-content:space-between;padding:2px 0;border-bottom:.5px solid var(--border)"><span style="color:var(--muted)">Operación</span><span style="color:var(--success)">+$60,000</span></div>
+    <div style="font-size:13px;display:flex;justify-content:space-between;padding:2px 0;border-bottom:.5px solid var(--border)"><span style="color:var(--muted)">Inversión</span><span style="color:var(--error)">-$115,000</span></div>
+    <div style="font-size:13px;display:flex;justify-content:space-between;padding:2px 0;border-bottom:.5px solid var(--border)"><span style="color:var(--muted)">Financiamiento</span><span style="color:var(--success)">+$125,000</span></div>
+    <div style="font-size:13px;display:flex;justify-content:space-between;padding:5px 0"><span style="font-weight:600;color:var(--navy)">Saldo Final →</span><span style="font-weight:700;color:var(--orange)">$935,000 →</span></div>
+  </div>
+  <div class="tip-box">Las flechas → muestran las conexiones: Utilidad del EDORES → Capital del Balance. Saldo Bancos del Balance = Saldo Final del Flujo.</div>
+</div>`},
+{title:'Resumen del Ciclo ERP',html:`
+<div class="card">
+  <div class="card-title">7 módulos del Ciclo ERP — AI University</div>
+  ${MOD_NAMES.map((m,i)=>`<div class="mod-check"><div class="step-num">${i+1}</div><div style="font-size:13px;color:var(--navy)"><strong>${m}</strong></div></div>`).join('')}
+</div>
+<div class="card">
+  <div style="background:var(--navy);border-radius:8px;padding:14px;text-align:center;color:#fff">
+    <div style="font-size:22px;margin-bottom:6px">🎯</div>
+    <div style="font-size:15px;font-weight:600;margin-bottom:4px">Examen Final Integrador</div>
+    <div style="font-size:12px;opacity:.75;margin-bottom:10px">10 preguntas que combinan los 7 módulos</div>
+    <div style="font-size:11px;opacity:.6">Segmentos · Asientos · Balanza · Balance · EDORES · Flujo</div>
+  </div>
+  <div class="tip-box" style="margin-top:10px">Al terminar recibirás tu <strong>Constancia de Capacitación</strong> con calificación final y fecha. ¡Mucho éxito!</div>
+</div>`},
+{title:'¡Listo para el examen final!',html:`
+<div style="text-align:center;padding:1rem 0">
+  <div style="font-size:40px;margin-bottom:12px">🏆</div>
+  <div style="font-size:18px;font-weight:600;color:var(--navy);margin-bottom:6px">Examen Integrador — 10 preguntas</div>
+  <div style="font-size:14px;color:var(--muted);margin-bottom:16px">Combina conceptos de los 7 módulos del Ciclo ERP</div>
+</div>
+<div class="card">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    ${[['✓','Combinaciones contables'],['✓','Asientos Oracle'],['✓','Balanza de comprobación'],['✓','Balance General'],['✓','Estado de Resultados'],['✓','Flujo de Efectivo']].map(x=>`<div style="padding:8px 10px;background:var(--lighter);border-radius:8px;font-size:13px;color:var(--navy)"><span style="color:var(--success);font-weight:600">${x[0]}</span> ${x[1]}</div>`).join('')}
+  </div>
+</div>
+<div class="tip-box">Calificación mínima para aprobar: <strong>80%</strong>. Puedes reintentar cuantas veces necesites — se guarda tu mejor calificación.</div>`}
+]
+  };
+  return T[n]||T[1];
+}
+</script>
+<script>
+function getQuizQuestions(n){
+  const Q={
+1:[
+{q:"¿Cuál describe mejor para qué sirve la contabilidad en AI Corporativo?",opts:["Para calcular el sueldo de los empleados","Para convertir movimientos de dinero en información para tomar decisiones","Para diseñar los productos de la empresa","Para gestionar los permisos de importación"],ans:1,exp:"La contabilidad transforma cada transacción en información útil: cuánto hay, cuánto se debe, cuánto se ganó o perdió."},
+{q:"Si el Activo de CAM es $900,000 y el Pasivo es $350,000 ¿cuánto vale el Capital?",opts:["$1,250,000","$350,000","$550,000","$900,000"],ans:2,exp:"Capital = Activo − Pasivo = $900,000 − $350,000 = $550,000. La ecuación siempre debe equilibrarse."},
+{q:"¿Cuál es la regla correcta para cuentas de ACTIVO?",opts:["El abono aumenta el activo y el cargo lo disminuye","El cargo aumenta el activo y el abono lo disminuye","Tanto cargo como abono aumentan el activo","El activo no se afecta con cargos ni abonos"],ans:1,exp:"Activo y Gastos: cargo = sube, abono = baja. Pasivo, Capital e Ingresos son al revés: abono = sube."},
+{q:"CAM recibe $80,000 de un cliente que estaba en CxC. ¿Cuál es el asiento correcto?",opts:null,asientos:[{rows:[['1115001','BBVA USD','$80,000',''],['1125001','CxC USD','','$80,000']]},{rows:[['1125001','CxC USD','$80,000',''],['4300001','Ingresos','','$80,000']]},{rows:[['4300001','Ingresos','$80,000',''],['1115001','BBVA USD','','$80,000']]},{rows:[['2145001','Proveedores','$80,000',''],['1115001','BBVA USD','','$80,000']]}],ans:0,exp:"El banco (activo) sube con cargo y la CxC (activo) baja con abono. Intercambio dentro del activo — el ingreso ya se registró al facturar."},
+{q:"ISC recibe factura de proveedor $45,000 sin pagar todavía. ¿Cuál es el asiento correcto?",opts:null,asientos:[{rows:[['1115001','BBVA USD','$45,000',''],['2145001','Proveedores','','$45,000']]},{rows:[['2145001','Proveedores','$45,000',''],['6006130','Mtto. Edificio','','$45,000']]},{rows:[['6006130','Mtto. Edificio','$45,000',''],['2145001','Proveedores','','$45,000']]},{rows:[['6006130','Mtto. Edificio','$45,000',''],['1115001','BBVA USD','','$45,000']]}],ans:2,exp:"El gasto sube con cargo (6006130). El pasivo sube con abono (2145001) porque aún no se paga — se registra la obligación."},
+{q:"SAC factura $200,000 de servicios que aún no ha cobrado. ¿Cuál es el asiento correcto?",opts:null,asientos:[{rows:[['4300001','Ingresos','$200,000',''],['1125001','CxC USD','','$200,000']]},{rows:[['1125001','CxC USD','$200,000',''],['4300001','Ingresos','','$200,000']]},{rows:[['1115001','BBVA USD','$200,000',''],['4300001','Ingresos','','$200,000']]},{rows:[['4300001','Ingresos','$200,000',''],['1115001','BBVA USD','','$200,000']]}],ans:1,exp:"La CxC (activo) sube con cargo — derecho de cobrar. El ingreso sube con abono. No se usa banco porque el dinero aún no llegó."}
+],
+2:[
+{q:"¿Qué código de compañía corresponde a CAM?",opts:["015","025","042","081"],ans:2,exp:"042 = CAM (Corporativo American Industries México). 015 = SAC, 025 = ISC."},
+{q:"¿Cuál es el código SBU para todas las empresas del Corporativo?",opts:["13","81","01","00"],ans:1,exp:"SBU 81 = Corporativo. Se usa en SAC (015), ISC (025) y CAM (042)."},
+{q:"Lee esta combinación e identifica el área: 025-81-01-530-6000001-0GR-000-0000",opts:["Dirección de Finanzas (532)","Dir. Desarrollo Org./Operaciones (530)","Dirección General (195)","Presidencia (020)"],ans:1,exp:"CCTO 530 = Dir. Desarrollo Org./Operaciones. La combinación es de ISC (025), Corporativo (81), Chihuahua (01)."},
+{q:"¿Por qué la cuenta 1115001 Bancos lleva CCTO = 000?",opts:["Porque SAC no tiene centros de costo","Porque CCTO 000 es el código para tesorería","Porque inicia con 1 (Activo) y los activos no requieren CCTO obligatorio","Porque los movimientos en USD siempre usan CCTO 000"],ans:2,exp:"Solo las cuentas que inician con 6 (gastos) requieren CCTO obligatorio. Activos, pasivos, capital e ingresos no lo necesitan."},
+{q:"Paola registra gastos en ISC. ¿Cuál es la combinación correcta? (ISC, Corp., Chih., CCTO Operaciones 530, Sueldos 6000001)",opts:["042-81-01-530-6000001-0GR-000-0000","025-81-01-000-6000001-0GR-000-0000","025-81-01-530-6000001-0GR-000-0000","025-81-01-530-1115001-0GR-000-0000"],ans:2,exp:"025=ISC, 81=Corporativo, 01=Chihuahua, 530=Operaciones, 6000001=sueldos. La A usa CAM, la B omite CCTO, la D usa cuenta de activo."},
+{q:"¿Qué CCTO corresponde a la Dirección de Finanzas?",opts:["195","531","533","532"],ans:3,exp:"532 = Dirección de Finanzas. 195=Dirección General, 531=Dirección Fiscal, 533=ALC."},
+{q:"Gina detecta CCTO 514 en una póliza de CAM. ¿A qué área pertenece?",opts:["LLC (522)","ALC (533)","Aerochisa (514)","Dirección Fiscal (531)"],ans:2,exp:"CCTO 514 = Aerochisa. Es un centro de costo reconocible en el catálogo del Corporativo."}
+],
+3:[
+{q:"¿Cuál es la función principal de la Balanza de Comprobación?",opts:["Calcular el saldo bancario","Resumir todos los movimientos por cuenta y verificar cargos = abonos","Mostrar solo los gastos del período","Reemplazar al Balance General"],ans:1,exp:"La Balanza resume todos los movimientos de cada cuenta en el período y es la base para preparar los estados financieros."},
+{q:"¿Cuál es el saldo natural de una cuenta de ACTIVO?",opts:["Acreedor (A)","Depende del mes","Deudor (D)","Siempre cero"],ans:2,exp:"Activo y Gastos tienen saldo Deudor (D). Pasivo, Capital e Ingresos tienen saldo Acreedor (A)."},
+{q:"La cuenta 4300001 Ingresos Corporativo tiene saldo $150,000 D/A=A. ¿Es correcto?",opts:["No, ingresos siempre deben tener saldo Deudor","Sí, los ingresos tienen saldo Acreedor como comportamiento normal","No, el saldo debería ser cero","Sí, pero solo si ya se cobró"],ans:1,exp:"Los ingresos tienen saldo Acreedor (A) como comportamiento normal, igual que Pasivo y Capital."},
+{q:"Gina necesita preparar el EDORES. ¿Qué cuentas de la balanza usa?",opts:["Solo cuentas que inician con 1","Cuentas 1, 2 y 3","Cuentas 4 (Ingresos) y 5-9 (Gastos)","Todas las cuentas"],ans:2,exp:"Para el EDORES: cuentas 4-9 (Ingresos y Gastos). Para el Balance: cuentas 1-3 (Activo, Pasivo, Capital)."},
+{q:"Myriam detecta que la cuenta 2145001 Proveedores tiene saldo Deudor. ¿Qué significa?",opts:["Es normal, proveedores siempre tienen saldo Deudor","Es un error — un pasivo con saldo Deudor indica sobrepago o registro equivocado","Significa que no hay proveedores","Indica que el proveedor nos debe"],ans:1,exp:"Un pasivo con saldo Deudor es anormal. Indica sobrepago, error de registro o situación atípica. Debe investigarse antes del cierre."},
+{q:"¿Cómo filtra Paola en Oracle para ver solo los gastos de su CCTO?",opts:["No es posible filtrar por CCTO en Oracle","Solicitando al Director de Finanzas un reporte especial","Filtrando por el segmento CCTO en los parámetros del reporte GL","Exportando a Excel y buscando manualmente"],ans:2,exp:"En Oracle GL puedes filtrar por cualquier segmento incluyendo CCTO. Paola filtraría CCTO de su área para ver solo sus gastos."},
+{q:"Cuenta 6000001 Sueldos: cargos $200,000, abonos $0. ¿Cuál es el saldo final y tipo?",opts:["$200,000 Acreedor (A)","$0 porque deben equilibrarse","$200,000 Deudor (D)","-$200,000 Deudor (D)"],ans:2,exp:"Saldo Final = Saldo Inicial ($0) + Cargos ($200,000) − Abonos ($0) = $200,000 Deudor. Los gastos tienen saldo Deudor."}
+],
+4:[
+{q:"¿Cuál es la diferencia principal entre Balance y EDORES?",opts:["No hay diferencia","El Balance muestra una fecha específica; el EDORES muestra un período","El Balance solo incluye cuentas en USD","El EDORES incluye activos fijos"],ans:1,exp:"El Balance es fotografía al cierre: 'Al 31 de enero'. El EDORES es película del período: 'Enero 2025'."},
+{q:"¿Cuál es el Total de Activo de CAM? (Circulante $1,275,000 + Fijo neto $2,460,000)",opts:["$2,460,000","$1,275,000","$3,735,000","$3,315,000"],ans:2,exp:"Total Activo = $1,275,000 + $2,460,000 = $3,735,000. Debe ser igual a Pasivo + Capital."},
+{q:"¿Qué representa el 'Resultado del Ejercicio' en Capital del Balance?",opts:["El saldo bancario del período","La utilidad o pérdida del período que viene directamente del EDORES","El monto de impuestos pagados","El total de ventas del mes"],ans:1,exp:"El Resultado del Ejercicio en Capital es la utilidad neta del período, el mismo número que resulta al final del EDORES."},
+{q:"¿Cuál es el Capital de Trabajo de CAM? (Activo Circulante $1,275,000, Pasivo CP $372,000)",opts:["$372,000","$1,647,000","$903,000","$1,275,000"],ans:2,exp:"Capital de Trabajo = Activo Circulante − Pasivo CP = $1,275,000 − $372,000 = $903,000."},
+{q:"El Activo de SAC es $2,100,000 y el Capital es $950,000. ¿Cuánto es el Pasivo?",opts:["$3,050,000","$950,000","$2,100,000","$1,150,000"],ans:3,exp:"Pasivo = Activo − Capital = $2,100,000 − $950,000 = $1,150,000. La ecuación siempre se equilibra."},
+{q:"¿En qué sección del Balance aparece la cuenta 2200001 Préstamo Bancario LP?",opts:["Activo Fijo","Pasivo Corto Plazo","Capital","Pasivo Largo Plazo"],ans:3,exp:"Los préstamos a largo plazo van en Pasivo Largo Plazo — obligaciones que se pagarán en más de un año."},
+{q:"Gina prepara el Balance de CAM en USD. Activo $280,000 USD, Capital $165,000 USD. ¿Cuánto es el Pasivo?",opts:["$445,000","$115,000","$165,000","$280,000"],ans:1,exp:"Pasivo = Activo − Capital = $280,000 − $165,000 = $115,000 USD. La ecuación funciona igual en MXN y USD."}
+],
+5:[
+{q:"¿Cuál es la diferencia entre EDORES y Balance?",opts:["No hay diferencia","El EDORES muestra un período; el Balance muestra una fecha específica","El Balance incluye ingresos y gastos","El EDORES solo se hace anualmente"],ans:1,exp:"El EDORES es la película del período. El Balance es la fotografía al cierre de ese período."},
+{q:"Los ingresos reales de CAM fueron $500,000 vs budget $475,000. ¿Cómo se interpreta?",opts:["Desfavorable — se gastó más","Favorable — se generaron más ingresos de los planeados","Neutral — no hay diferencia relevante","Desfavorable — debieron ser menores"],ans:1,exp:"En ingresos, Real > Budget es favorable ✓. Se generaron $25,000 más de lo planeado. En gastos la lógica es inversa."},
+{q:"¿Cuál es la Utilidad Bruta de CAM enero? (Ingresos $500,000, Costo $120,000)",opts:["$500,000","$620,000","$380,000","$120,000"],ans:2,exp:"Utilidad Bruta = Ingresos − Costo = $500,000 − $120,000 = $380,000."},
+{q:"¿Qué CCTO se pasó de budget en el EDORES de CAM enero?",opts:["Presidencia (020) en Sueldos","Dir. Finanzas (532) en Mtto. Edificio — $5,000 sobre budget","Dir. Fiscal (531) en Sueldos","Ningún CCTO se pasó de budget"],ans:1,exp:"El CCTO 532 Dir. Finanzas se pasó $5,000 en Mtto. Edificio ($45,000 real vs $40,000 budget)."},
+{q:"La Utilidad Neta del EDORES de CAM fue $90,000. ¿Dónde aparece en el Balance?",opts:["En Bancos (Activo Circulante)","En Proveedores (Pasivo)","En Resultado del Ejercicio (Capital)","En Ingresos del Balance"],ans:2,exp:"La Utilidad Neta del EDORES pasa como Resultado del Ejercicio en Capital del Balance. Es el puente entre ambos estados."},
+{q:"ISC: Ingresos $320,000, Costo $80,000, Gastos Op. $160,000, Gtos Fin. $30,000. ¿Utilidad Neta?",opts:["$240,000","$80,000","$50,000","$270,000"],ans:2,exp:"Ut. Bruta = $320K-$80K = $240K. Ut. Operación = $240K-$160K = $80K. Ut. Neta = $80K-$30K = $50,000."},
+{q:"¿Cuál es el margen de utilidad neta de CAM enero? (Ut. Neta $90,000, Ingresos $500,000)",opts:["9%","18%","45%","80%"],ans:1,exp:"Margen = Utilidad Neta / Ingresos = $90,000 / $500,000 = 18%."}
+],
+6:[
+{q:"¿Por qué una empresa puede tener utilidad y quedarse sin efectivo?",opts:["Porque el EDORES incluye partidas sin movimiento de caja, como ventas no cobradas","Porque el EDORES siempre está equivocado","Porque la utilidad se deposita en otra cuenta","No es posible — si hay utilidad siempre hay efectivo"],ans:0,exp:"El EDORES registra ingresos al facturar aunque no se cobren, y excluye pagos de deuda o compras de activos. El Flujo muestra el movimiento real de caja."},
+{q:"¿En cuál actividad del Flujo se clasifica el pago de nómina de SAC?",opts:["Inversión","Financiamiento","Operación","No se incluye en el flujo"],ans:2,exp:"La nómina es un pago operativo del negocio diario — va en Actividades de Operación."},
+{q:"SAC compra equipo de cómputo por $85,000 de contado. ¿En qué actividad del Flujo?",opts:["Operación — es gasto del negocio","Inversión — es compra de activo fijo","Financiamiento — se pagó con crédito","No afecta el flujo porque se activará"],ans:1,exp:"La compra de activos fijos siempre va en Actividades de Inversión, independientemente de si se pagó de contado."},
+{q:"El flujo de operación de SAC enero fue +$60,000. ¿Qué significa?",opts:["SAC tiene pérdida operativa","El negocio genera más efectivo del que consume — señal positiva de salud financiera","SAC necesita financiamiento urgente","Los clientes no han pagado sus facturas"],ans:1,exp:"Flujo de operación positivo es la señal más importante de salud financiera. El negocio por sí mismo genera caja sin necesitar préstamos."},
+{q:"¿Con qué cuenta del Balance debe coincidir el Saldo Final del Flujo de Efectivo?",opts:["Resultado del Ejercicio en Capital","Cuentas por Cobrar","Saldo de Bancos en Activo Circulante","Total de Pasivo"],ans:2,exp:"El Saldo Final del Flujo debe ser exactamente igual al saldo de Bancos en el Balance. Si no coinciden, hay un error contable."},
+{q:"ISC dispone $200,000 de una línea de crédito BBVA. ¿En qué actividad del Flujo?",opts:["Operación — es ingreso del período","Inversión — se usará para comprar activos","Financiamiento — es un préstamo bancario","No se registra en el flujo"],ans:2,exp:"Los préstamos bancarios, pagos de deuda, aportaciones de capital y dividendos van siempre en Actividades de Financiamiento."},
+{q:"CAM: Operación -$80,000, Inversión -$50,000, Financiamiento +$200,000. ¿Incremento neto de efectivo?",opts:["-$130,000","+$70,000","+$200,000","-$30,000"],ans:1,exp:"Incremento Neto = -$80,000 + (-$50,000) + $200,000 = +$70,000."}
+],
+7:[
+{q:"¿Cuál es la combinación correcta para gasto de nómina en Dir. Finanzas de CAM?",opts:["042-81-01-532-6000001-0GR-000-0000","015-81-01-532-4300001-0GR-000-0000","042-81-01-000-6000001-0GR-000-0000","025-81-01-532-6000001-0GR-000-0000"],ans:0,exp:"042=CAM, 81=Corporativo, 01=Chihuahua, 532=Dir. Finanzas, 6000001=sueldos (gasto, requiere CCTO). La B usa cuenta de ingresos, la C omite CCTO, la D usa ISC."},
+{q:"ISC factura $300,000 a cliente sin cobrar todavía. ¿Cuál es el asiento correcto?",opts:null,asientos:[{rows:[['1125001','CxC USD','$300,000',''],['4300001','Ingresos Corp.','','$300,000']]},{rows:[['1115001','BBVA USD','$300,000',''],['4300001','Ingresos Corp.','','$300,000']]},{rows:[['4300001','Ingresos Corp.','$300,000',''],['1125001','CxC USD','','$300,000']]},{rows:[['1125001','CxC USD','$300,000',''],['2145001','Proveedores','','$300,000']]}],ans:0,exp:"La CxC sube con cargo — derecho de cobrar. El ingreso sube con abono. No se usa banco porque el dinero aún no llegó."},
+{q:"La cuenta 2145001 Proveedores tiene saldo $190,000 D/A=A. ¿Es correcto?",opts:["No — pasivos siempre tienen saldo Deudor","Sí — pasivos tienen saldo Acreedor como comportamiento normal","No — debería ser cero al final del mes","Solo es correcto si ya se pagó la factura"],ans:1,exp:"Pasivo, Capital e Ingresos tienen saldo Acreedor (A) como comportamiento normal."},
+{q:"Activo de ISC: $1,800,000. Capital: $950,000. ¿Cuánto es el Pasivo?",opts:["$2,750,000","$950,000","$2,100,000","$850,000"],ans:3,exp:"Pasivo = Activo − Capital = $1,800,000 − $950,000 = $850,000."},
+{q:"SAC: Ingresos $420K, Costo $90K, Gastos Op. $180K, Gtos Fin. $30K. ¿Cuál es la Utilidad Neta?",opts:["$330,000","$150,000","$120,000","$420,000"],ans:2,exp:"Ut. Bruta = $420K-$90K = $330K. Ut. Op. = $330K-$180K = $150K. Ut. Neta = $150K-$30K = $120,000."},
+{q:"¿Dónde aparece la Utilidad Neta del EDORES de CAM en el Balance?",opts:["En Bancos (Activo)","En Proveedores (Pasivo)","En Resultado del Ejercicio (Capital)","En Ingresos del Balance"],ans:2,exp:"La Utilidad Neta del EDORES aparece como Resultado del Ejercicio en Capital del Balance. Es el puente entre ambos estados."},
+{q:"SAC: Operación +$80K, Inversión -$200K, Financiamiento +$150K, Saldo Inicial $865K. ¿Cuál es el Saldo Final?",opts:["$895,000","$865,000","$1,295,000","$230,000"],ans:0,exp:"Incremento Neto = +$80K-$200K+$150K = +$30K. Saldo Final = $865K+$30K = $895,000. Este valor debe coincidir con Bancos en el Balance."},
+{q:"Paola paga a proveedor $60,000 desde el banco de ISC. ¿Cómo afecta al Flujo de Efectivo?",opts:["Actividad de Inversión -$60,000","Actividad de Operación -$60,000 (salida de caja)","Actividad de Financiamiento +$60,000","No afecta el flujo"],ans:1,exp:"El pago a proveedores es actividad operativa del negocio diario. Va en Operación como salida de efectivo (-$60,000)."},
+{q:"¿Cuál NO es un segmento de la combinación contable de AI Corporativo?",opts:["SBU — Unidad de Negocio","LOC — Localidad","ÁREA — Área Funcional","CCTO — Centro de Costo"],ans:2,exp:"Los 8 segmentos son: Compañía, SBU, LOC, CCTO, Cuenta, Cliente, Filial y Edificio. 'ÁREA' no existe — el área se captura mediante el CCTO."},
+{q:"El Saldo de Bancos en el Balance de CAM es $935,000 pero el Saldo Final del Flujo es $920,000. ¿Qué debe hacer Gina?",opts:["Nada — es normal que haya pequeñas diferencias","Usar el dato del Balance porque es más confiable","Investigar la diferencia de $15,000 — hay un error contable que corregir antes de presentar","Usar el dato del Flujo porque es más actualizado"],ans:2,exp:"El Saldo Final del Flujo SIEMPRE debe coincidir exactamente con Bancos en el Balance. Cualquier diferencia indica un error que debe investigarse y corregirse."}
+]
+  };
+  return Q[n]||Q[1];
+}
+</script>
+</div></body></html>
